@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T07:13:32.880Z",
+  "title": "Design System: Varinx",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Belt Grey",
+        "canonical": "#e3e5e0",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242622",
+          "#41433f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a1",
+          "#c8cac5",
+          "#edefea"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Thermal Tag Paper",
+        "canonical": "#f5f6f3",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#414240",
+          "#61625f",
+          "#828380",
+          "#a4a5a3",
+          "#c8c9c7",
+          "#eeefec"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Worn Paper",
+        "canonical": "#eceee9",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242622",
+          "#41433f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a1",
+          "#c8cac5",
+          "#edefea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "#15171a",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808286",
+          "#a2a5a9",
+          "#c6c9ce",
+          "#eceff3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#474b51",
+        "tonalRamp": [
+          "#080b10",
+          "#22252b",
+          "#3e4248",
+          "#5d6168",
+          "#7e8389",
+          "#a1a5ac",
+          "#c5c9d1",
+          "#eaeff6"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ghost Ink",
+        "canonical": "#656a71",
+        "tonalRamp": [
+          "#080b10",
+          "#21252b",
+          "#3e4249",
+          "#5d6269",
+          "#7e838a",
+          "#a0a5ad",
+          "#c4cad1",
+          "#e9eff7"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Perforation Grey",
+        "canonical": "#c6c9c3",
+        "tonalRamp": [
+          "#0a0c08",
+          "#242621",
+          "#40433e",
+          "#60625d",
+          "#81837e",
+          "#a3a6a0",
+          "#c7cac4",
+          "#edf0e9"
+        ]
+      },
+      "rush": {
+        "role": "primary",
+        "displayName": "Rush Orange",
+        "canonical": "#ff5b1f",
+        "tonalRamp": [
+          "#1b0300",
+          "#461000",
+          "#752100",
+          "#a83402",
+          "#df4702",
+          "#fe774c",
+          "#feb59e",
+          "#fee9e3"
+        ]
+      },
+      "rush-ink": {
+        "role": "neutral",
+        "displayName": "Rush Ink",
+        "canonical": "#15171a",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808286",
+          "#a2a5a9",
+          "#c6c9ce",
+          "#eceff3"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Belt Grey (dark)",
+        "canonical": "#141619",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808286",
+          "#a2a5a9",
+          "#c6c9ce",
+          "#eceff3"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Thermal Tag Paper (dark)",
+        "canonical": "#1f2226",
+        "tonalRamp": [
+          "#090b0f",
+          "#222529",
+          "#3f4247",
+          "#5e6166",
+          "#7f8388",
+          "#a1a5ab",
+          "#c5c9cf",
+          "#ebeff4"
+        ]
+      },
+      "paper-2-dark": {
+        "role": "neutral",
+        "displayName": "Worn Paper (dark)",
+        "canonical": "#282b30",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252a",
+          "#3f4247",
+          "#5e6167",
+          "#7f8289",
+          "#a1a5ac",
+          "#c5c9d0",
+          "#ebeff5"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Print Ink (dark)",
+        "canonical": "#eceee9",
+        "tonalRamp": [
+          "#0a0c09",
+          "#242622",
+          "#41433f",
+          "#60625e",
+          "#81837f",
+          "#a4a6a1",
+          "#c8cac5",
+          "#edefea"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Faded Ink (dark)",
+        "canonical": "#b6bbc1",
+        "tonalRamp": [
+          "#080b0f",
+          "#22252a",
+          "#3e4247",
+          "#5d6267",
+          "#7e8388",
+          "#a1a6ab",
+          "#c5cad0",
+          "#eaeff5"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Ghost Ink (dark)",
+        "canonical": "#8f959c",
+        "tonalRamp": [
+          "#080c10",
+          "#21262b",
+          "#3d4349",
+          "#5c6268",
+          "#7d838a",
+          "#a0a6ad",
+          "#c3cad1",
+          "#e9eff7"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Perforation Grey (dark)",
+        "canonical": "#363a40",
+        "tonalRamp": [
+          "#080b10",
+          "#22252b",
+          "#3e4248",
+          "#5d6268",
+          "#7e838a",
+          "#a1a5ad",
+          "#c4c9d1",
+          "#eaeff7"
+        ]
+      },
+      "rush-dark": {
+        "role": "primary",
+        "displayName": "Rush Orange (dark)",
+        "canonical": "#ff6a2e",
+        "tonalRamp": [
+          "#1b0400",
+          "#441200",
+          "#722501",
+          "#a53802",
+          "#da4d02",
+          "#ff7743",
+          "#feb59b",
+          "#fee9e2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "route-code": {
+        "displayName": "Route Code",
+        "purpose": "Three-letter codes on the tag, stub, ruled board and RUSH sticker. Three letters, never a word."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page's one headline: the Landing hero, the Share link name, the closing band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section heads; Share's Allowed models."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sub-sections, hop names, notes and stats titles, provider groups (20-28px, 72-75% width)."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "VARINX beside the mark; 27px on Share, 20px in the footer."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The sentence under the hero headline, max 34ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Landing section copy in Faded Ink, 46-62ch."
+      },
+      "body-compact": {
+        "displayName": "Body Compact",
+        "purpose": "Share prose, stamp meanings, board names, manifest descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button and control labels, sentence case."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Health stamps, the ink meta stamp, test result marks. Uppercase."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Routes, URLs, commands, keys, the name input."
+      },
+      "mono-small": {
+        "displayName": "Mono Small",
+        "purpose": "Meta stamps, ordinals, figures, client chips, limits."
+      },
+      "mono-label": {
+        "displayName": "Mono Label",
+        "purpose": "Field labels, column heads, quota row names, stat tile labels. Uppercase, Ghost Ink."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tag-on-belt",
+        "value": "0 1px 0 rgba(21, 23, 26, 0.06), 0 14px 30px -18px rgba(21, 23, 26, 0.35)",
+        "purpose": "A paper object resting on the ground: the route manifest, Share's paper cards (--vx-shadow-tag, light)."
+      },
+      {
+        "name": "tag-on-belt-dark",
+        "value": "0 1px 0 rgba(0, 0, 0, 0.4), 0 18px 36px -20px rgba(0, 0, 0, 0.8)",
+        "purpose": "The same, dark theme (--vx-shadow-tag, dark)."
+      },
+      {
+        "name": "punched-hole",
+        "value": "inset 0 1.5px 2px rgba(21, 23, 26, 0.35)",
+        "purpose": "The punched hole in the routing tag and the claim tag; the ground shows through."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one curve: fills, presses, disclosure, the feed-and-print moment (--vx-ease-out)."
+      },
+      {
+        "name": "state-change",
+        "value": "160ms",
+        "purpose": "Background and color changes on buttons and client stubs."
+      },
+      {
+        "name": "press",
+        "value": "120ms translateY(1px)",
+        "purpose": "Buttons nudge down on :active."
+      },
+      {
+        "name": "disclosure",
+        "value": "180ms rotate(90deg)",
+        "purpose": "The stats chevron on Share."
+      },
+      {
+        "name": "tag-feed",
+        "value": "720ms clip-path inset(0 0 100% 0) to open, translateY(-14px) to 0",
+        "purpose": "The routing tag feeds out of the printer. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "leg-print",
+        "value": "360ms opacity 0 to 1, translateY(5px) to 0; delay 420ms + 260ms per leg",
+        "purpose": "Each leg prints line by line. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "sticker-slap",
+        "value": "320ms scale(1.4) rotate(-18deg) to scale(1) rotate(-6deg); 180ms after the last leg",
+        "purpose": "The RUSH sticker slaps on, only on a re-routed request. Off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1020px",
+        "purpose": "Two-column grids collapse to one; stamps and hops go two-up."
+      },
+      {
+        "name": "mobile",
+        "value": "720px",
+        "purpose": "Nav links hide; the tag stub tears off below the body; boards two-up; Share credentials stack."
+      },
+      {
+        "name": "compact",
+        "value": "480px",
+        "purpose": "Share only: tighter top bar, padding, gaps and claim notch."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The primary action (Open console, Share's primary actions): ink fill, paper text, square.",
+      "html": "<a class='ds-btn-ink' href='#'>Open console</a>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--vx-ink, #15171a); border-radius: 0; font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); font-size: 15px; font-weight: 650; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 120ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--vx-ink, #15171a); color: var(--vx-paper, #f5f6f3); } .ds-btn-ink:hover { background: var(--vx-ink-2, #474b51); border-color: var(--vx-ink-2, #474b51); } .ds-btn-ink:focus-visible { outline: 2px solid var(--vx-ink, #15171a); outline-offset: 3px; } .ds-btn-ink:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Paper Button",
+      "kind": "button",
+      "refersTo": "button-paper",
+      "description": "The secondary action (View source, Copy): paper fill, ink text and border.",
+      "html": "<a class='ds-btn-paper' href='#'><svg width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><path d='M7 17 17 7M8 7h9v9'/></svg>View source</a>",
+      "css": ".ds-btn-paper { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--vx-ink, #15171a); border-radius: 0; font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); font-size: 15px; font-weight: 650; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 120ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--vx-paper, #f5f6f3); color: var(--vx-ink, #15171a); } .ds-btn-paper:hover { background: var(--vx-paper-2, #eceee9); } .ds-btn-paper:focus-visible { outline: 2px solid var(--vx-ink, #15171a); outline-offset: 3px; } .ds-btn-paper:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "In-Flight Button",
+      "kind": "button",
+      "refersTo": "button-in-flight",
+      "description": "Share: a button whose request is running (aria-busy). The only orange control in the system.",
+      "html": "<button class='ds-btn-busy' aria-busy='true'><svg class='ds-spin' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' aria-hidden='true'><path d='M21 12a9 9 0 1 1-6.2-8.56'/></svg>Testing model</button>",
+      "css": ".ds-btn-busy { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--vx-ink, #15171a); border-radius: 0; font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); font-size: 15px; font-weight: 650; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 120ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)); min-height: 38px; padding: 0 14px; font-size: 14px; background: var(--vx-rush, #ff5b1f); border-color: var(--vx-rush, #ff5b1f); color: var(--vx-rush-ink, #15171a); cursor: progress; } .ds-btn-busy:focus-visible { outline: 2px solid var(--vx-ink, #15171a); outline-offset: 3px; } .ds-spin { animation: ds-spin 0.9s linear infinite; } @keyframes ds-spin { to { transform: rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .ds-spin { animation: none; } }"
+    },
+    {
+      "name": "Health Stamps",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Five states, each a printed mark plus its word; never a hue alone.",
+      "html": "<span class='ds-stamp ds-stamp--healthy'>Healthy</span> <span class='ds-stamp ds-stamp--cooldown'>Cooldown</span> <span class='ds-stamp ds-stamp--cooling'>Cooling</span> <span class='ds-stamp ds-stamp--exhausted'>Exhausted</span> <span class='ds-stamp ds-stamp--disabled'>Disabled</span>",
+      "css": ".ds-stamp { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; margin: 0 4px 6px 0; border: 1.5px solid var(--vx-ink, #15171a); border-radius: 0; color: var(--vx-ink, #15171a); font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); font-stretch: 75%; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; line-height: 1; text-transform: uppercase; white-space: nowrap; } .ds-stamp--healthy { background: var(--vx-ink, #15171a); color: var(--vx-paper, #f5f6f3); } .ds-stamp--cooldown { background: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--vx-ink, #15171a) 22%, transparent) 4px 5.5px); } .ds-stamp--cooling { border-style: dashed; } .ds-stamp--exhausted { text-decoration: line-through; text-decoration-thickness: 1.5px; } .ds-stamp--disabled { border-color: var(--vx-ink-3, #656a71); color: var(--vx-ink-2, #474b51); }"
+    },
+    {
+      "name": "Client Stubs",
+      "kind": "chip",
+      "refersTo": "client-stub",
+      "description": "Landing radio group under the tag; choosing a client reprints the tag. Selected inverts to ink.",
+      "html": "<div class='ds-clients' role='radiogroup' aria-label='Print the route for a client'><button class='ds-client' role='radio' aria-checked='true'>Claude Code</button><button class='ds-client' role='radio' aria-checked='false'>Codex</button><button class='ds-client' role='radio' aria-checked='false'>OpenCode</button></div>",
+      "css": ".ds-clients { display: flex; flex-wrap: wrap; gap: 8px; } .ds-client { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border: 1.5px solid var(--vx-ink, #15171a); border-radius: 0; background: var(--vx-paper, #f5f6f3); color: var(--vx-ink, #15171a); font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-client:hover { background: var(--vx-paper-2, #eceee9); } .ds-client:focus-visible { outline: 2px solid var(--vx-ink, #15171a); outline-offset: 3px; } .ds-client[aria-checked='true'] { background: var(--vx-ink, #15171a); color: var(--vx-paper, #f5f6f3); }"
+    },
+    {
+      "name": "Meta Stamps",
+      "kind": "chip",
+      "refersTo": "meta-stamp",
+      "description": "Share: the link's kind (ink), expiry and limits (outlined mono), and a dashed unit toggle.",
+      "html": "<div class='ds-meta'><span class='ds-meta-stamp ds-meta-stamp--ink'>Enrollment link</span><span class='ds-meta-stamp'>RPM 30</span><span class='ds-meta-stamp'>Concurrent 4</span><button class='ds-meta-toggle'>raw</button></div>",
+      "css": ".ds-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ds-meta-stamp { display: inline-flex; align-items: center; min-height: 26px; padding: 3px 9px; border: 1.5px solid var(--vx-ink, #15171a); color: var(--vx-ink, #15171a); font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 12px; line-height: 1.3; } .ds-meta-stamp--ink { background: var(--vx-ink, #15171a); color: var(--vx-paper, #f5f6f3); font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); font-stretch: 75%; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; } .ds-meta-toggle { display: inline-flex; align-items: center; min-height: 26px; padding: 0 9px; border: 1.5px dashed var(--vx-ink, #15171a); border-radius: 0; background: transparent; color: var(--vx-ink, #15171a); font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 12px; cursor: pointer; } .ds-meta-toggle:hover { border-style: solid; } .ds-meta-toggle:focus-visible { outline: 2px solid var(--vx-ink, #15171a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Name Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Share's key-name input: paper, ink border, mono, square; a 2px ink focus outline.",
+      "html": "<label class='ds-field'><span>Your name</span><input type='text' placeholder='night' /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; color: var(--vx-ink, #15171a); font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); } .ds-field > span { font-size: 13px; font-weight: 650; } .ds-field input { height: 44px; padding: 0 12px; border: 1.5px solid var(--vx-ink, #15171a); border-radius: 0; background: var(--vx-paper, #f5f6f3); color: var(--vx-ink, #15171a); font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 15px; } .ds-field input::placeholder { color: var(--vx-ink-3, #656a71); } .ds-field input:focus-visible { outline: 2px solid var(--vx-ink, #15171a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Landing Header",
+      "kind": "nav",
+      "refersTo": "button-ink",
+      "description": "Wordmark left, anchor links in Faded Ink that underline on hover, the ink Open console button; a 1.5px ink rule underneath.",
+      "html": "<header class='ds-header'><a class='ds-wordmark' href='#'><svg width='30' height='30' viewBox='0 0 64 64' aria-hidden='true'><path fill='currentColor' fill-rule='evenodd' d='M19 5h40v54H19L5 45V19L19 5Zm-1 22.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z'/><path fill='none' stroke='#f5f6f3' stroke-width='7.5' stroke-miterlimit='10' d='M29.5 15.5 40.5 46.5 51.5 15.5'/></svg><span>Varinx</span></a><nav class='ds-nav' aria-label='Primary'><a href='#'>Routes</a><a href='#'>Health</a><a href='#'>Self-host</a></nav><a class='ds-header-btn' href='#'>Open console</a></header>",
+      "css": ".ds-header { display: flex; align-items: center; gap: 32px; height: 64px; padding: 0 20px; background: var(--vx-ground, #e3e5e0); border-bottom: 1.5px solid var(--vx-ink, #15171a); font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--vx-ink, #15171a); font-stretch: 62%; font-size: 30px; font-weight: 900; line-height: 1; letter-spacing: 0.01em; text-transform: uppercase; text-decoration: none; } .ds-nav { display: flex; gap: 28px; margin-left: auto; } .ds-nav a { color: var(--vx-ink-2, #474b51); font-size: 15px; font-weight: 550; text-decoration: none; } .ds-nav a:hover { color: var(--vx-ink, #15171a); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; } .ds-nav a:focus-visible, .ds-header-btn:focus-visible { outline: 2px solid var(--vx-ink, #15171a); outline-offset: 3px; } .ds-header-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--vx-ink, #15171a); background: var(--vx-ink, #15171a); color: var(--vx-paper, #f5f6f3); font-size: 14px; font-weight: 650; text-decoration: none; transition: background-color 160ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-header-btn:hover { background: var(--vx-ink-2, #474b51); border-color: var(--vx-ink-2, #474b51); }"
+    },
+    {
+      "name": "Routing Tag",
+      "kind": "custom",
+      "refersTo": "routing-tag",
+      "description": "Signature: notched paper tag with a punched hole, route codes FROM/VIA/TO, numbered legs with stamps, a barcode, a perforated stub, and the RUSH sticker only when the request was re-routed.",
+      "html": "<div class='ds-tag-wrap'><article class='ds-tag' aria-label='Example route'><span class='ds-tag-hole' aria-hidden='true'></span><div class='ds-tag-body'><header class='ds-tag-head'><span>Varinx transfer</span><span>Example route</span></header><div class='ds-tag-route'><div class='ds-tag-leg'><span class='ds-tag-label'>From</span><strong class='ds-code'>CLC</strong></div><span class='ds-tag-arrow' aria-hidden='true'>&#8594;</span><div class='ds-tag-leg'><span class='ds-tag-label'>Via</span><strong class='ds-code'>VRX</strong></div><span class='ds-tag-arrow' aria-hidden='true'>&#8594;</span><div class='ds-tag-leg'><span class='ds-tag-label'>To</span><strong class='ds-code'>ANT</strong></div></div><p class='ds-tag-protocol'><span>POST</span> /v1/messages</p><ol class='ds-tag-legs'><li><span class='ds-leg-no'>01</span><span>anthropic / acct-1</span><span class='ds-tag-stamp ds-tag-stamp--cooldown'>Cooldown</span></li><li><span class='ds-leg-no'>02</span><span>anthropic / acct-2</span><span class='ds-tag-stamp ds-tag-stamp--healthy'>Healthy</span></li></ol><div class='ds-barcode' aria-hidden='true'></div></div><div class='ds-tag-stub' aria-hidden='true'><span class='ds-tag-label'>Claim</span><strong class='ds-code ds-code--stub'>ANT</strong><div class='ds-barcode ds-barcode--stub'></div></div></article><div class='ds-sticker' role='note'><strong>Rush</strong><span>Re-routed</span></div></div>",
+      "css": ".ds-tag-wrap { position: relative; max-width: 620px; font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); color: var(--vx-ink, #15171a); } .ds-tag { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 116px; background: var(--vx-paper, #f5f6f3); clip-path: polygon(30px 0, 100% 0, 100% 100%, 30px 100%, 0 calc(100% - 30px), 0 30px); } .ds-tag-hole { position: absolute; top: 50%; left: 15px; width: 18px; height: 18px; border-radius: 50%; background: var(--vx-ground, #e3e5e0); box-shadow: inset 0 1.5px 2px rgba(21, 23, 26, 0.35); transform: translateY(-50%); } .ds-tag-body { min-width: 0; container-type: inline-size; padding: 20px 26px 22px 52px; border-right: 2px dashed var(--vx-rule, #c6c9c3); } .ds-tag-head { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1.5px solid var(--vx-ink, #15171a); color: var(--vx-ink-2, #474b51); font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; } .ds-tag-route { display: flex; align-items: flex-end; gap: 12px; margin-top: 18px; } .ds-tag-leg { display: flex; flex-direction: column; } .ds-tag-label { color: var(--vx-ink-3, #656a71); font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; } .ds-code { font-stretch: 62%; font-size: clamp(40px, 17cqi, 92px); font-weight: 900; line-height: 0.86; text-transform: uppercase; } .ds-code--stub { font-size: 44px; } .ds-tag-arrow { margin-bottom: 10px; font-size: 26px; font-weight: 700; } .ds-tag-protocol { margin: 16px 0 0; font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 14px; } .ds-tag-protocol span { display: inline-block; margin-right: 6px; padding: 2px 6px; background: var(--vx-ink, #15171a); color: var(--vx-paper, #f5f6f3); } .ds-tag-legs { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1.5px solid var(--vx-ink, #15171a); } .ds-tag-legs li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--vx-rule, #c6c9c3); font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 14px; } .ds-leg-no { color: var(--vx-ink-3, #656a71); font-size: 12px; } .ds-tag-stamp { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border: 1.5px solid var(--vx-ink, #15171a); font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); font-stretch: 75%; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; } .ds-tag-stamp--healthy { background: var(--vx-ink, #15171a); color: var(--vx-paper, #f5f6f3); } .ds-tag-stamp--cooldown { background: repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--vx-ink, #15171a) 22%, transparent) 4px 5.5px); } .ds-barcode { height: 34px; margin-top: 16px; background: repeating-linear-gradient(90deg, var(--vx-ink, #15171a) 0 2px, transparent 2px 4px, var(--vx-ink, #15171a) 4px 5px, transparent 5px 8px, var(--vx-ink, #15171a) 8px 11px, transparent 11px 13px); } .ds-tag-stub { display: flex; flex-direction: column; gap: 6px; padding: 20px 16px 22px; } .ds-barcode--stub { flex: 1; min-height: 60px; margin-top: 10px; } .ds-sticker { position: absolute; right: 136px; bottom: 34px; display: flex; flex-direction: column; padding: 10px 14px 9px; background: var(--vx-rush, #ff5b1f); color: var(--vx-rush-ink, #15171a); transform: rotate(-6deg); animation: ds-slap 320ms var(--vx-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both; } .ds-sticker strong { font-stretch: 62%; font-size: 32px; font-weight: 900; line-height: 0.9; text-transform: uppercase; } .ds-sticker span { font-family: var(--vx-font-mono, 'Fragment Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; } @keyframes ds-slap { from { opacity: 0; transform: scale(1.4) rotate(-18deg); } to { opacity: 1; transform: scale(1) rotate(-6deg); } } @media (prefers-reduced-motion: reduce) { .ds-sticker { animation: none; } }"
+    },
+    {
+      "name": "Ruled Board",
+      "kind": "card",
+      "refersTo": "board-cell",
+      "description": "Destinations and allowed models print as a ruled grid, not cards: the board draws top/left, every cell draws its own right/bottom rule.",
+      "html": "<ul class='ds-board'><li><span class='ds-board-code'>ANT</span><span class='ds-board-name'>Anthropic</span></li><li><span class='ds-board-code'>OAI</span><span class='ds-board-name'>OpenAI</span></li><li><span class='ds-board-code'>GEM</span><span class='ds-board-name'>Gemini</span></li><li><span class='ds-board-code'>ORT</span><span class='ds-board-name'>OpenRouter</span></li><li><span class='ds-board-code'>XAI</span><span class='ds-board-name'>Grok</span></li></ul>",
+      "css": ".ds-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--vx-ink, #15171a); border-left: 1.5px solid var(--vx-ink, #15171a); font-family: var(--vx-font-text, 'Archivo', 'Segoe UI', system-ui, sans-serif); } .ds-board li { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border-right: 1.5px solid var(--vx-ink, #15171a); border-bottom: 1.5px solid var(--vx-ink, #15171a); background: var(--vx-paper, #f5f6f3); color: var(--vx-ink, #15171a); } .ds-board-code { flex: none; width: 2.1em; font-stretch: 62%; font-size: 30px; font-weight: 900; line-height: 1; } .ds-board-name { min-width: 0; color: var(--vx-ink-2, #474b51); font-size: 15px; line-height: 1.25; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Transfer Tag",
+    "overview": "Varinx owns the routing tag. On every public surface a request is printed as a tag: where it came from, what it passed through, where it landed, and which legs were skipped on the way. The world is a sorting belt seen from above. Thermal tag paper lies on a belt-grey ground, everything is printed in one ink, and the only color in the system is the rush orange a request earns when it is re-routed (Landing) or while it is in flight (Share). Condensed Archivo route codes carry the voice, Fragment Mono prints what a machine would print, and perforations, punched holes, stamps and barcodes do the work that cards, badges and gradients do elsewhere.\n\nDensity is that of a printed manifest: ruled rows, small mono labels on fields and columns, and big condensed codes for the one thing on a tag that has to be read from across a room. Structure comes from ruled lines in ink, not from boxes, fills or shadows. Health is never a color: each state has its own printed mark and always carries its word. Motion is one authored moment (the tag feeds out of the printer, its legs print line by line, the sticker slaps on) and nothing else moves on its own.\n\nThe world refuses the dark dev-tool hero with a code block and three feature cards, refuses color-coded status, and carries none of the previous identity's game character art. It covers Landing (`/`), Share (`/share/:token`), the brand mark, the favicon and the social cards. The authenticated console (`/console`) still runs its own older token set and is not yet on the Varinx world; nothing in this file describes it.",
+    "keyCharacteristics": [
+      "Tag paper on a belt-grey ground, one ink, and one accent that means \"re-routed\" or \"in flight\".",
+      "Condensed, heavy, uppercase Archivo for codes, headings and stamps; normal-width Archivo for reading; Fragment Mono for print.",
+      "Sharp corners everywhere; the only curves are punched holes.",
+      "A small line vocabulary with fixed meanings: solid ink rule, dashed row rule, dashed perforation, dashed ink for provisional things.",
+      "Light and dark sets for the same roles; Landing follows the OS, Share follows the console theme preference and defaults to dark."
+    ],
+    "rules": [
+      {
+        "name": "The Rush Rule",
+        "body": "Rush orange appears only on a request that was re-routed or is in flight. It never marks a link, a hover, a focus ring, a heading, the brand mark or the main call to action. If nothing is being re-routed or sent, the screen carries no orange at all.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Everything printed is printed in the ink or one of its two fades. Emphasis, selection and success are shown by inverting to ink fill with paper text, never by introducing a hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Roles Rule",
+        "body": "Dark mode swaps values, not roles: the belt and paper go dark, the ink goes light, rush lifts to #ff6a2e and Rush Ink stays dark. Landing follows `prefers-color-scheme`; Share follows the `console-theme` preference (light, dark, system) and defaults to dark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Narrower-When-Louder Rule",
+        "body": "Width tracks size: route codes and the wordmark at 62%, display at 64%, headlines at 68%, titles at 72%, stamps at 75%, running text at 100%. Condensed caps never run longer than a headline, and prose is never condensed or uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printer Rule",
+        "body": "Fragment Mono sets what a machine prints: routes, URLs, keys, commands, counts, timestamps, ordinals, and field and column labels. Headlines and prose are Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label-Not-Kicker Rule",
+        "body": "A mono label names the field, column, value or panel it sits on (FROM, BASE URL, LIFETIME, YOUR API KEY), and an ordinal numbers a leg or hop in a real sequence (01, 02). Neither ever sits above a section heading as an eyebrow or kicker; section headings stand on their own.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-On-Belt Rule",
+        "body": "Only a loose object casts a shadow: a tag or card lying on the ground, or the sticker slapped onto a tag. Anything printed inside a paper object stays flat (Share removes the card shadow inside the claim tag).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Sharp Paper Rule",
+        "body": "Nothing is rounded except a punched hole. A radius anywhere else means the element is not from this world.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Moment Rule",
+        "body": "The tag is the only thing that animates on its own: it feeds out of the printer (720ms clip reveal and a 14px drop), its legs print 360ms each from 420ms in, 260ms apart, and the sticker slaps on 180ms after the last leg (320ms, from 1.4× and -18°). Choosing another client reprints it. Under `prefers-reduced-motion` all three are off.",
+        "section": "components"
+      },
+      {
+        "name": "The Ruled Board Rule",
+        "body": "Every cell draws its own right and bottom rule, so a short last row ends cleanly instead of exposing a filled gap. Items inside a card print as a board; cards never nest inside cards.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do print a request as a tag: Route Codes FROM, VIA, TO; numbered legs; a stamp per leg; a barcode; a stub.",
+      "Do keep rush orange (#ff5b1f, #ff6a2e in dark) for a re-routed request or a request in flight, with Rush Ink (#15171a) text on it.",
+      "Do give every health state its printed mark and its word: solid (healthy), hatched (cooldown), dashed border (cooling), struck through (exhausted), dimmed border (disabled).",
+      "Do divide with lines that mean something: 1.5px solid ink for structure, 1px dashed Perforation Grey for rows, 2px dashed Perforation Grey for tears.",
+      "Do print a grid of items as a ruled board whose cells each draw their own right and bottom rule.",
+      "Do keep every corner sharp and round only the punched holes.",
+      "Do show selection and emphasis by inverting to ink fill and paper text.",
+      "Do keep focus visible as a 2px ink outline at a 3px offset.",
+      "Do switch the feed-and-print moment off under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't use rush orange on links, hovers, focus rings, headings, the brand mark or the main call to action.",
+      "Don't show a health state by hue alone, or add green, amber or red status colors.",
+      "Don't round corners, use pill shapes, or soften stamps.",
+      "Don't shadow anything printed inside a paper object, or nest cards inside a card.",
+      "Don't put an eyebrow, kicker or section number above a section heading; mono labels name fields, columns and panels, and ordinals number legs and hops.",
+      "Don't set prose in condensed caps, or headlines in Fragment Mono.",
+      "Don't build a dark dev-tool hero with a code block and three feature cards.",
+      "Don't add a second authored animation (ambient loops, scroll reveals); state changes stay at 120–180ms.",
+      "Don't bring back the previous identity's game character art or mascot."
+    ]
+  }
+}

@@ -1,0 +1,1341 @@
+/*
+ * Varinx share page: the recipient's claim tag. The page keeps the console's
+ * light/dark preference (`console-theme`) but prints in the Transfer Tag world:
+ * the Varinx brand tokens (`--vx-*`, base.css) are mapped onto the console token
+ * names here, so the shared primitives (cards, buttons, inputs, states, toasts)
+ * render as tag paper and ink without forking them. Rush orange appears only on
+ * a request in flight: a model test or a key being issued.
+ */
+html:root[data-app="share"] {
+  --page-bg: var(--vx-ground);
+  --surface-1: var(--vx-paper);
+  --surface-2: var(--vx-paper);
+  --surface-3: var(--vx-rule);
+  --surface-muted: var(--vx-paper-2);
+  --surface-hover: var(--vx-paper-2);
+  --surface-active: var(--vx-rule);
+  --text-primary: var(--vx-ink);
+  --text-secondary: var(--vx-ink-2);
+  --text-tertiary: var(--vx-ink-3);
+  --border-subtle: var(--vx-rule);
+  --border-strong: var(--vx-ink);
+  --inner-border: var(--vx-rule);
+  --glass-border: var(--vx-rule);
+  --accent: var(--vx-ink);
+  --accent-soft: var(--vx-paper-2);
+  --accent-foreground: var(--vx-paper);
+  --accent-hover: var(--vx-ink-2);
+  --focus-ring: var(--vx-ink);
+  --track: var(--vx-rule);
+  --code-surface: var(--vx-paper-2);
+  --popover-bg: var(--vx-paper);
+  --hover: var(--vx-paper-2);
+  --active-pill: var(--vx-rule);
+  --kbd-bg: var(--vx-paper-2);
+  --glass-bg: var(--vx-paper);
+  --glass-bg-2: var(--vx-paper);
+  --glass-border-2: var(--vx-rule);
+  --shadow-card: var(--vx-shadow-tag);
+  --shadow-popout: 0 24px 60px -24px rgba(21, 23, 26, 0.55);
+  --radius-control: 0px;
+  --radius-card: 0px;
+  --radius-sidebar: 0px;
+  --radius-pill: 0px;
+  --font-sans: var(--vx-font-text);
+  --font-mono: var(--vx-font-mono);
+  --font-head: var(--vx-font-text);
+  --vx-mark-paper: var(--vx-paper);
+}
+
+html[data-app="share"],
+html[data-app="share"] body {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--vx-ink-3) var(--vx-ground);
+}
+
+html[data-app="share"] body {
+  background: var(--vx-ground);
+  background-image: none;
+  color: var(--vx-ink);
+  font-family: var(--vx-font-text);
+  font-size: 15px;
+}
+
+html[data-app="share"] #root {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+html[data-app="share"] ::selection {
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+}
+
+html[data-app="share"] :focus-visible {
+  outline: 2px solid var(--vx-ink);
+  outline-offset: 3px;
+}
+
+.share-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--vx-ink);
+  font-family: var(--vx-font-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.share-page h1,
+.share-page h2,
+.share-page h3 {
+  font-family: var(--vx-font-text);
+  letter-spacing: 0;
+}
+
+/* Shared primitives, printed --------------------------------------------- */
+
+html[data-app="share"] .btn {
+  min-height: 38px;
+  border: 1.5px solid var(--vx-ink);
+  font-weight: 650;
+  box-shadow: none;
+  transition:
+    background-color 160ms var(--vx-ease-out),
+    color 160ms var(--vx-ease-out),
+    transform 120ms var(--vx-ease-out);
+}
+
+html[data-app="share"] .btn:active {
+  transform: translateY(1px);
+}
+
+html[data-app="share"] .btn-sm {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+html[data-app="share"] .btn-primary {
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+}
+
+html[data-app="share"] .btn-primary:hover {
+  background: var(--vx-ink-2);
+  border-color: var(--vx-ink-2);
+}
+
+html[data-app="share"] .btn-secondary {
+  background: var(--vx-paper);
+  color: var(--vx-ink);
+}
+
+html[data-app="share"] .btn-secondary:hover {
+  background: var(--vx-paper-2);
+  border-color: var(--vx-ink);
+}
+
+/* A request in flight (a model test, a key being issued) is the only thing
+   that wears rush orange. */
+html[data-app="share"] .btn[aria-busy="true"] {
+  border-color: var(--vx-rush);
+  background: var(--vx-rush);
+  color: var(--vx-rush-ink);
+  opacity: 1;
+}
+
+html[data-app="share"] .card-solid {
+  border: 0;
+  background: var(--vx-paper);
+}
+
+.toast-surface {
+  background: var(--vx-paper) !important;
+  border: 1.5px solid var(--vx-ink) !important;
+  border-radius: 0 !important;
+  color: var(--vx-ink) !important;
+}
+
+.toast-surface [data-content],
+.toast-surface [data-description] {
+  color: var(--vx-ink) !important;
+}
+
+/* Top bar ---------------------------------------------------------------- */
+
+.share-topbar {
+  border-bottom: 1.5px solid var(--vx-ink);
+  background: var(--vx-ground);
+}
+
+.share-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1000px, 100%);
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 10px 24px;
+}
+
+.share-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--vx-ink);
+  text-decoration: none;
+}
+
+.share-brand b {
+  font-stretch: 62%;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.share-brand .vx-mark {
+  color: var(--vx-ink);
+}
+
+.share-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-icon-button,
+.share-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  border: 1.5px solid var(--vx-ink);
+  background: var(--vx-paper);
+  color: var(--vx-ink);
+  cursor: pointer;
+}
+
+.share-icon-button {
+  width: 36px;
+}
+
+.share-home-link {
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.share-icon-button:hover,
+.share-home-link:hover {
+  background: var(--vx-paper-2);
+}
+
+/* Main column -------------------------------------------------------------- */
+
+.share-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(1000px, 100%);
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+}
+
+html[data-app="share"] .share-hud-card {
+  min-width: 0;
+  padding: 24px;
+  border: 0;
+  background: var(--vx-paper);
+  box-shadow: var(--vx-shadow-tag);
+}
+
+.share-page .share-field-label {
+  color: var(--vx-ink-3);
+  font-family: var(--vx-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* The claim tag: the link's name, its kind and expiry, and the allowance; below
+   a tear line, the base URL and the key the recipient keeps. One paper object,
+   notched at the hole end. */
+.share-claim {
+  display: flex;
+  flex-direction: column;
+  background: var(--vx-paper);
+  clip-path: polygon(30px 0, 100% 0, 100% 100%, 30px 100%, 0 calc(100% - 30px), 0 30px);
+}
+
+html[data-app="share"] .share-claim .share-hud-card {
+  box-shadow: none;
+}
+
+html[data-app="share"] .share-hero {
+  position: relative;
+  padding: 30px 32px 30px 64px;
+}
+
+.share-tag-hole {
+  position: absolute;
+  top: 46px;
+  left: 20px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--vx-ground);
+  box-shadow: inset 0 1.5px 2px rgba(21, 23, 26, 0.35);
+}
+
+.share-hero h1 {
+  font-stretch: 64%;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.share-hero-description {
+  max-width: 62ch;
+  margin-top: 14px;
+  color: var(--vx-ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.share-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Printed stamps: kind, expiry, limits. */
+.share-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 9px;
+  border: 1.5px solid var(--vx-ink);
+  color: var(--vx-ink);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.share-meta-pill--ink {
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+  font-family: var(--vx-font-text);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Quota panel (hero): the allowance as a ruled track that inks in as it is used. */
+.share-quota {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--vx-ink);
+}
+
+.share-quota-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.share-quota-label {
+  color: var(--vx-ink-2);
+  font-family: var(--vx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.share-quota-track {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--vx-ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--vx-rule) calc(10% - 1px) 10%),
+    var(--vx-paper);
+}
+
+.share-quota-track.is-unlimited {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--vx-paper) 0 5px,
+    color-mix(in srgb, var(--vx-ink) 28%, var(--vx-paper)) 5px 6.5px
+  );
+}
+
+.share-quota-used {
+  height: 100%;
+  background: var(--vx-ink);
+}
+
+.share-quota-value {
+  color: var(--vx-ink-2);
+  font-family: var(--vx-font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.share-quota-value strong {
+  color: var(--vx-ink);
+  font-weight: 400;
+}
+
+.share-quota-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.share-unit-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1.5px dashed var(--vx-ink);
+  background: transparent;
+  color: var(--vx-ink);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.share-unit-switch:hover {
+  border-style: solid;
+}
+
+/* Credentials: base URL and key on one tag, split by a perforation. */
+.share-credentials {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  border-top: 2px dashed var(--vx-rule);
+}
+
+html[data-app="share"] .share-credentials .share-endpoint {
+  padding-left: 64px;
+}
+
+html[data-app="share"] .share-credentials .share-key-panel {
+  border-left: 2px dashed var(--vx-rule);
+}
+
+.share-endpoint,
+.share-key-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.share-endpoint > p {
+  color: var(--vx-ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.share-endpoint-field {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+/* The URL may only wrap after a slash (the markup offers <wbr> there), so a
+   host or port never splits; break-word is the last resort for a very long host. */
+.share-endpoint-field code {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1.5px solid var(--vx-ink);
+  background: var(--vx-paper-2);
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.share-endpoint-field .btn {
+  height: auto;
+}
+
+.share-issued-secret {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.share-issued-secret code {
+  display: block;
+  padding: 12px 14px;
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+  font-size: 15px;
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.share-issued-secret > p:last-child {
+  color: var(--vx-ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.share-secret-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-secret-actions span {
+  color: var(--vx-ink-3);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+}
+
+.share-key-placeholder {
+  color: var(--vx-ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.share-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.share-name-field > span:first-child {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.share-name-field input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--vx-ink);
+  border-radius: 0;
+  background: var(--vx-paper);
+  color: var(--vx-ink);
+  font-family: var(--vx-font-mono);
+  font-size: 15px;
+}
+
+.share-name-field input:focus-visible {
+  outline: 2px solid var(--vx-ink);
+  outline-offset: 2px;
+}
+
+.share-name-hint,
+.share-name-required {
+  color: var(--vx-ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.share-key-panel .btn-primary {
+  align-self: flex-start;
+}
+
+.share-warning {
+  padding: 10px 12px;
+  border: 1.5px dashed var(--vx-ink);
+  color: var(--vx-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Owner popup trigger */
+.share-support-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--vx-ink);
+  background: var(--vx-paper);
+  color: var(--vx-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.share-support-trigger:hover {
+  background: var(--vx-paper-2);
+}
+
+.share-support-icon {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+}
+
+.share-support-trigger > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+}
+
+.share-support-trigger strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.share-support-arrow {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.share-support-overlay {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgb(20 22 25 / 74%);
+}
+
+.share-support-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  width: min(760px, 100%);
+  max-height: min(680px, calc(100dvh - 40px));
+  overflow: auto;
+  border: 1.5px solid var(--vx-ink);
+  background: var(--vx-paper);
+  box-shadow: var(--shadow-popout);
+}
+
+.share-support-close {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1.5px solid var(--vx-ink);
+  background: var(--vx-paper);
+  color: var(--vx-ink);
+  cursor: pointer;
+}
+
+.share-support-image,
+.share-support-image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+  background: var(--vx-paper-2);
+}
+
+.share-support-image-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--vx-ink-3);
+}
+
+.share-support-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  padding: clamp(24px, 5vw, 44px);
+}
+
+.share-support-content h2 {
+  padding-right: 24px;
+  font-stretch: 68%;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.share-support-message {
+  color: var(--vx-ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.share-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.share-support-dismiss {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border: 1.5px solid var(--vx-ink);
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.share-support-dismiss:hover {
+  background: var(--vx-ink-2);
+}
+
+/* Owner notes */
+.share-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.share-notes h2 {
+  font-stretch: 72%;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.share-notes-subtitle {
+  color: var(--vx-ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.share-notes-body {
+  max-width: 70ch;
+  color: var(--vx-ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Stats and activity ------------------------------------------------------- */
+
+.share-stats-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--vx-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.share-stats-chevron {
+  flex: none;
+  transition: transform 180ms var(--vx-ease-out);
+}
+
+.share-stats-chevron.is-open {
+  transform: rotate(90deg);
+}
+
+.share-stats-title {
+  font-stretch: 72%;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.share-stats-toggle:hover .share-stats-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+.share-stats-summary {
+  display: inline-flex;
+  gap: 14px;
+  margin-left: auto;
+  color: var(--vx-ink-2);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+}
+
+.share-stats-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--vx-ink);
+}
+
+.share-stats-body section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.share-stats-body h3.share-stats-title {
+  font-size: 16px;
+}
+
+.share-stats-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.share-stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 16px;
+}
+
+.share-stat-tile:first-child {
+  padding-left: 0;
+}
+
+.share-stat-tile + .share-stat-tile {
+  border-left: 1px dashed var(--vx-rule);
+}
+
+.share-stat-tile-label {
+  color: var(--vx-ink-3);
+  font-family: var(--vx-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.share-stat-tile-value {
+  font-stretch: 64%;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.share-stat-tile-detail {
+  color: var(--vx-ink-2);
+  font-size: 12px;
+}
+
+.share-sparkline {
+  display: block;
+  width: 100%;
+  height: 48px;
+}
+
+.share-sparkline-bar {
+  fill: var(--vx-ink);
+}
+
+.share-sparkline-bar.is-empty {
+  fill: var(--vx-rule);
+}
+
+.share-hourly-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--vx-ink-3);
+  font-family: var(--vx-font-mono);
+  font-size: 11px;
+}
+
+.share-stats-scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* A ranked table shows a fixed window of rows and scrolls the rest: roughly
+   eight rows stay in view, so a link with many models or client addresses
+   keeps the section a predictable height instead of running down the page. */
+.share-stats-scroll.is-windowed {
+  max-height: 352px;
+  overflow-y: auto;
+}
+
+.share-stats-scroll.is-windowed .share-stats-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--vx-paper);
+}
+
+.share-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.share-stats-table th {
+  padding: 8px 10px;
+  border-bottom: 1.5px solid var(--vx-ink);
+  color: var(--vx-ink-3);
+  font-family: var(--vx-font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.share-stats-table th.is-numeric,
+.share-stats-table td.is-numeric {
+  text-align: right;
+}
+
+.share-stats-table td {
+  padding: 9px 10px;
+  border-bottom: 1px dashed var(--vx-rule);
+  color: var(--vx-ink-2);
+}
+
+.share-stats-table tr:last-child td {
+  border-bottom: none;
+}
+
+.share-stats-rank {
+  width: 28px;
+  color: var(--vx-ink-3);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+}
+
+.share-stats-model {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.share-stats-model code {
+  overflow: hidden;
+  color: var(--vx-ink);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-stats-metric {
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+}
+
+/* Client identity chip. Lower-cased by the gateway; the chip is what keeps a
+   bare `node` or `curl` from reading as a column of loose words. */
+.share-stats-client {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 1px 7px;
+  border: 1.5px solid var(--vx-ink);
+  color: var(--vx-ink);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-stats-client.is-unknown {
+  border-style: dashed;
+  color: var(--vx-ink-3);
+}
+
+.share-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.share-stats-bar-track {
+  flex: 1;
+  height: 8px;
+}
+
+.share-stats-bar-fill {
+  height: 100%;
+  background: var(--vx-ink);
+}
+
+.share-stats-bar span {
+  min-width: 40px;
+  color: var(--vx-ink-2);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+  text-align: right;
+}
+
+.share-stats-empty {
+  padding: 18px 0;
+  color: var(--vx-ink-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Allowed models ----------------------------------------------------------- */
+
+.share-section-heading,
+.share-model-group-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.share-models .share-section-heading {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.share-models h2 {
+  font-stretch: 68%;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.share-section-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-view-switch {
+  display: inline-flex;
+  border: 1.5px solid var(--vx-ink);
+}
+
+.share-view-switch button {
+  min-height: 31px;
+  padding: 0 12px;
+  border: 0;
+  background: var(--vx-paper);
+  color: var(--vx-ink);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.share-view-switch button + button {
+  border-left: 1.5px solid var(--vx-ink);
+}
+
+.share-view-switch button:hover {
+  background: var(--vx-paper-2);
+}
+
+.share-view-switch button.is-selected {
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+}
+
+/* Models print as a ruled board, not as cards inside a card. Every cell draws
+   its own right and bottom rule, so a short last row ends cleanly. */
+.share-model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  border-top: 1.5px solid var(--vx-ink);
+  border-left: 1.5px solid var(--vx-ink);
+}
+
+.share-model-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-right: 1.5px solid var(--vx-ink);
+  border-bottom: 1.5px solid var(--vx-ink);
+  background: var(--vx-paper);
+}
+
+.share-model-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.share-model-card-icon {
+  display: grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1.5px solid var(--vx-ink);
+  color: var(--vx-ink);
+}
+
+.share-model-card-name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--vx-font-mono);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-model-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.share-model-card-icons {
+  display: inline-flex;
+  gap: 8px;
+  color: var(--vx-ink-2);
+}
+
+.share-model-card-icons > span {
+  display: inline-flex;
+}
+
+.share-model-card-limits {
+  color: var(--vx-ink-2);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.share-model-card-limits .is-unknown {
+  color: var(--vx-ink-3);
+}
+
+.share-model-card-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--vx-ink-2);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+}
+
+.share-model-card-result strong {
+  padding: 1px 7px;
+  background: var(--vx-ink);
+  color: var(--vx-paper);
+  font-family: var(--vx-font-text);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.share-model-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.share-model-card-actions > * {
+  flex: 1;
+}
+
+.share-model-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.share-model-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.share-model-group h3 {
+  font-stretch: 72%;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.share-model-group-heading span {
+  min-width: 26px;
+  padding: 1px 7px;
+  border: 1.5px solid var(--vx-ink);
+  font-family: var(--vx-font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+.share-model-empty,
+.share-model-policy {
+  margin-top: 14px;
+  color: var(--vx-ink-2);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .share-credentials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-app="share"] .share-credentials .share-key-panel {
+    border-left: 0;
+    border-top: 2px dashed var(--vx-rule);
+  }
+
+  .share-stats-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 16px;
+  }
+
+  .share-stat-tile:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .share-quota-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .share-quota-value {
+    justify-self: start;
+  }
+
+  .share-stats-summary {
+    display: none;
+  }
+
+  .share-stats-bar {
+    min-width: 64px;
+  }
+
+  .share-stats-table th,
+  .share-stats-table td {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .share-support-overlay {
+    place-items: end center;
+    padding: 10px;
+  }
+
+  .share-support-dialog {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(480px, 100%);
+    max-height: calc(100dvh - 20px);
+  }
+
+  /* The uploaded art is owner-made: let it keep its own aspect ratio and
+     letterbox instead of cropping it inside a short fixed box. */
+  .share-support-image {
+    height: auto;
+    min-height: 0;
+    max-height: min(52dvh, 420px);
+    object-fit: contain;
+  }
+
+  .share-support-image-placeholder {
+    height: clamp(150px, 30dvh, 220px);
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .share-topbar-inner {
+    min-height: 58px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .share-topbar-actions {
+    gap: 6px;
+  }
+
+  .share-brand b {
+    font-size: 23px;
+  }
+
+  .share-main {
+    gap: 14px;
+    padding: 18px 12px 40px;
+  }
+
+  html[data-app="share"] .share-hud-card {
+    padding: 18px;
+  }
+
+  .share-claim {
+    clip-path: polygon(22px 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+  }
+
+  html[data-app="share"] .share-hero {
+    padding: 24px 20px 24px 46px;
+  }
+
+  html[data-app="share"] .share-credentials .share-endpoint {
+    padding-left: 18px;
+  }
+
+  .share-endpoint-field {
+    flex-direction: column;
+  }
+
+  .share-endpoint-field .btn {
+    align-self: flex-start;
+  }
+
+  .share-tag-hole {
+    top: 34px;
+    left: 14px;
+    width: 15px;
+    height: 15px;
+  }
+}

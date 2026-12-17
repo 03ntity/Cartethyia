@@ -1,0 +1,127 @@
+{
+  "title": "Varinx: choose the visual world",
+  "question": "The roll assigned Transfer Tag. Keep it, take an alternate, or re-roll. This world will carry the landing page, the share page, the logo and the social card.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Transfer Tag",
+      "kicker": "THE ROLL",
+      "lineage": "airline baggage routing tags and freight transfer labels",
+      "thesis": "Every request is a tagged bag: Varinx prints its route, and when a leg fails it re-tags it and sends it on.",
+      "palette": ["#eceeea", "#15171a", "#ff5b1f", "#2a2d31"],
+      "materials": ["thermal paper print", "barcode and 3-letter route codes", "perforated tear-off stub", "fluorescent RUSH sticker"],
+      "viewport": "One long routing tag spans the viewport: CLI to VRX to provider codes in huge condensed type, headline and Open console beside the stub, a RUSH sticker slaps on when a leg re-routes.",
+      "risk": "Airport motifs can tip into travel cliche if the tag reads as decoration instead of the actual route data.",
+      "raised": [
+        { "from": "Raku smoke flash", "raise": "Rush orange belongs only to the request in flight; nothing static is allowed to wear it." },
+        { "from": "Cutting bench select rail", "raise": "State is a printed mark, not a hue: healthy, cooling, exhausted each get their own stamp plus words." },
+        { "from": "Pickling brine calendar", "raise": "Every tag carries its stage band and count, so quota, expiry and age read as printed data." },
+        { "from": "Flash scrawl club sleeve", "raise": "One sticker per screen may break the grid; it is the signature moment, never repeated." }
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Interlocking Panel",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "railway signal box mimic diagrams",
+      "thesis": "Varinx as the signal box: client lines converge at one junction and the lit route shows exactly where each request is set to run.",
+      "palette": ["#24302b", "#e9ece6", "#f2b33d", "#d8432f"],
+      "materials": ["enamel mimic panel", "lit route lamps", "push-button route setting"],
+      "viewport": "A track diagram fills the first viewport: clients enter left, the VRX junction sits center, provider lines fan right; one section turns red and the route re-sets around it.",
+      "risk": "Dark panel with glowing lines sits close to the near-black plus accent dev-tool look, and network-graph diagrams are familiar."
+    },
+    {
+      "id": "challenger-ansi-bbs",
+      "label": "ANSI Nightboard",
+      "verdict": "competitive",
+      "lineage": "dial-up bulletin boards with ANSI art",
+      "thesis": "Varinx as the 2 a.m. BBS: a block-art title screen, numbered menus, providers listed as nodes online.",
+      "palette": ["#0c0c10", "#29d3e6", "#d23ad0", "#f2f2f2"],
+      "materials": ["CP437 block glyphs", "80 by 25 character grid", "line-by-line pour-in"],
+      "viewport": "VARINX in block art pours in line by line, then a numbered menu: [1] Open console [2] Routes [3] Providers [4] Source.",
+      "case": "Fuses cleanly with terminal-native operators and wins on audience identification; loses on product clarity because a BBS is a destination, not a router.",
+      "risk": "Reads retro-novelty, and block art strains contrast and screen readers if the grid is not strict.",
+      "hero": "https://impeccable.style/worlds/cards/medium-native-ansi-bbs-nightboard-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/medium-native-ansi-bbs-nightboard.webp"
+    },
+    {
+      "id": "challenger-cutting-bench",
+      "label": "Cutting Bench Rail",
+      "verdict": "declined",
+      "lineage": "film editing select rails",
+      "thesis": "Requests as frames strung on a perforated rail.",
+      "palette": ["#0b0b0b", "#ff7a1a", "#f4f4f0"],
+      "materials": ["film grain", "punched frames", "tape flags"],
+      "viewport": "A perforated rail crosses the page with each route hop as a frame.",
+      "risk": "Operators do not identify with film editing; routing reads as a timeline.",
+      "case": "Fuses poorly on both axes.",
+      "kept": "State is a mark, not a hue.",
+      "hero": "https://impeccable.style/worlds/cards/operate-a-cutting-bench-select-rail-hero.webp"
+    },
+    {
+      "id": "challenger-raku",
+      "label": "Raku Smoke Flash",
+      "verdict": "declined",
+      "lineage": "raku ceramic firing",
+      "thesis": "Requests fired through smoke into a crackled finish.",
+      "palette": ["#111111", "#d9d9d4", "#e8641e"],
+      "materials": ["soot clay", "crackle glaze", "ember"],
+      "viewport": "A soot-black field with one ember-hot vessel as the live request.",
+      "risk": "Craft-ceramics has nothing to do with an AI gateway.",
+      "case": "Fuses poorly on both axes.",
+      "kept": "The hot color is reserved for the one active thing.",
+      "hero": "https://impeccable.style/worlds/cards/clay-ceramics-fracture-raku-smoke-flash-hero.webp"
+    },
+    {
+      "id": "challenger-brine",
+      "label": "Brine Calendar",
+      "verdict": "declined",
+      "lineage": "pickling jar labels",
+      "thesis": "Provider accounts as jars maturing on a shelf.",
+      "palette": ["#e9efe9", "#e2563f", "#6c8f3a"],
+      "materials": ["jar glass", "kraft labels"],
+      "viewport": "A shelf of labeled jars, one per provider.",
+      "risk": "Charming but unrelated to routing; obscures the product.",
+      "case": "Fuses poorly on both axes.",
+      "kept": "Every label carries its stage and count."
+    },
+    {
+      "id": "challenger-character-sheet",
+      "label": "Character Sheet",
+      "verdict": "declined",
+      "lineage": "amateur character reference sheets",
+      "thesis": "The brand drawn as a four-view reference with named swatches.",
+      "palette": ["#ff3d7f", "#3df2ff", "#111111"],
+      "materials": ["hard outline", "named swatches"],
+      "viewport": "Four views of a mascot with a swatch row.",
+      "risk": "Pulls straight back toward the mascot identity the brand just left.",
+      "case": "Fuses poorly on both axes.",
+      "kept": "Named swatches as a published spec."
+    },
+    {
+      "id": "challenger-flash-sleeve",
+      "label": "Flash Scrawl Sleeve",
+      "verdict": "declined",
+      "lineage": "french house label sleeves",
+      "thesis": "A flash photo defaced with a marker logo.",
+      "palette": ["#0d0d0d", "#c6ff00", "#ffffff"],
+      "materials": ["direct flash photo", "marker scrawl", "sticker corner"],
+      "viewport": "A blown-out party photo with VARINX scrawled across it.",
+      "risk": "Needs real photography and reads as a record label, not infrastructure.",
+      "case": "Fuses poorly on both axes.",
+      "kept": "One sticker breaks the grid."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "The self-hosted dev-tool landing, executed cleanly.",
+    "palette": ["#0b0d10", "#e6e8eb", "#4f8cff"],
+    "materials": ["clean grid", "code block with a curl request", "provider logo strip"],
+    "viewport": "Left headline and Open console, right a code block pointing a client at the endpoint, logo strip underneath.",
+    "risk": "Indistinguishable from every other gateway and proxy landing by design."
+  },
+  "steer": true
+}

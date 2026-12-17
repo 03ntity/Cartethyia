@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fragment+Mono&display=swap");
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ground:#e3e5e0;--paper:#f5f6f3;--paper2:#eceee9;--ink:#15171a;--ink2:#474b51;--ink3:#656a71;--rule:#c6c9c3;--rush:#ff5b1f}
+html,body{width:1200px;height:630px;overflow:hidden;background:var(--ground);color:var(--ink);font-family:"Archivo",sans-serif}
+.frame{position:relative;width:1200px;height:630px;padding:46px 56px}
+.word{display:flex;align-items:center;gap:14px;font-stretch:62%;font-weight:900;font-size:44px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.word svg{width:46px;height:46px}
+.tagwrap{position:absolute;left:56px;right:56px;filter:drop-shadow(0 22px 24px rgba(21,23,26,.18))}
+.tag{display:grid;grid-template-columns:1fr 190px;background:var(--paper);clip-path:polygon(40px 0,100% 0,100% 100%,40px 100%,0 calc(100% - 40px),0 40px);position:relative}
+.hole{position:absolute;left:20px;top:50%;width:24px;height:24px;border-radius:50%;background:var(--ground);box-shadow:inset 0 2px 3px rgba(21,23,26,.35);transform:translateY(-50%)}
+.body{padding:24px 34px 26px 70px;border-right:3px dashed var(--rule)}
+.head{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:2px solid var(--ink);font-family:"Fragment Mono",monospace;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.route{display:flex;align-items:flex-end;gap:22px;margin-top:20px}
+.leg{display:flex;flex-direction:column}
+.lab{font-family:"Fragment Mono",monospace;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.code{font-stretch:62%;font-weight:900;font-size:150px;line-height:.84;text-transform:uppercase}
+.arrow{width:46px;height:46px;margin-bottom:52px}
+.stub{display:flex;flex-direction:column;gap:8px;padding:24px 22px}
+.stub .code{font-size:76px}
+.bar{display:block;width:100%;height:44px;margin-top:18px;fill:var(--ink)}
+.stub .bar{flex:1;height:auto;min-height:90px}
+.sticker{position:absolute;display:flex;flex-direction:column;padding:14px 20px 12px;background:var(--rush);color:var(--ink);transform:rotate(-6deg);box-shadow:0 8px 18px -8px rgba(21,23,26,.55)}
+.sticker b{font-stretch:62%;font-weight:900;font-size:50px;line-height:.9;text-transform:uppercase}
+.sticker span{font-family:"Fragment Mono",monospace;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.line{position:absolute;left:56px;bottom:44px;font-stretch:66%;font-weight:900;font-size:50px;line-height:1;text-transform:uppercase}
+.sub{position:absolute;right:56px;bottom:50px;font-family:"Fragment Mono",monospace;font-size:18px;color:var(--ink2)}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#e3e5e0" />
+    <meta
+      name="description"
+      content="Varinx is one self-hosted endpoint for OpenAI- and Anthropic-compatible clients. It routes across your provider accounts with translation, failover, and quotas."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- cartethyia:social-meta:start -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Varinx | One endpoint, any client, any provider" />
+    <meta
+      property="og:description"
+      content="A self-hosted gateway for OpenAI- and Anthropic-compatible clients. Routes every request to a healthy provider account and re-routes it when one cools down."
+    />
+    <meta property="og:image" content="/og-varinx.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Varinx routing tag: from a client, via Varinx, to a provider"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Varinx | One endpoint, any client, any provider" />
+    <meta
+      name="twitter:description"
+      content="A self-hosted gateway for OpenAI- and Anthropic-compatible clients, with translation, failover, and quotas."
+    />
+    <meta name="twitter:image" content="/og-varinx.png" />
+    <meta name="twitter:image:alt" content="Varinx routing tag: from a client, via Varinx, to a provider" />
+    <!-- cartethyia:social-meta:end -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <style>
+      html { background: #e3e5e0; }
+      html[data-app="console"] { background: #fffdf8; }
+      html[data-app="share"] { background: #e3e5e0; }
+      html[data-app="console"][data-theme="dark"] { background: #08080b; }
+      html[data-app="share"][data-theme="dark"] { background: #141619; }
+      @media (prefers-color-scheme: dark) {
+        html { background: #141619; }
+        html[data-app="console"][data-theme="system"] { background: #08080b; }
+        html[data-app="share"][data-theme="system"] { background: #141619; }
+      }
+    </style>
+    <script>
+      // This bootstrap mirrors dashboard/src/lib/theme.ts because it must run
+      // before the selected app chunk loads. Keep the /console and /share
+      // predicates, storage keys, and accepted values in sync with TypeScript.
+      (() => {
+        const pathname = window.location.pathname;
+        const isShare = pathname === "/share" || pathname.startsWith("/share/");
+        const isConsole = pathname === "/console" || pathname.startsWith("/console/");
+        const root = document.documentElement;
+        root.dataset.app = isShare ? "share" : isConsole ? "console" : "landing";
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        const colorSchemeMeta = document.createElement("meta");
+        colorSchemeMeta.name = "color-scheme";
+        // Every app supports light and dark: the console from its own token
+        // set, Landing and Share from the Varinx brand tokens.
+        colorSchemeMeta.content = "light dark";
+        document.head.appendChild(colorSchemeMeta);
+        document.title = isShare
+          ? "Varinx | Shared access"
+          : isConsole
+            ? "Varinx Console"
+            : "Varinx | One endpoint, any client, any provider";
+        if (themeMeta) themeMeta.setAttribute("content", isConsole ? "#09090b" : "#e3e5e0");
+        if (!isConsole && !isShare) return;
+        try {
+          const storedTheme = window.localStorage.getItem("console-theme");
+          const theme =
+            storedTheme === "light" || storedTheme === "dark" || storedTheme === "system"
+              ? storedTheme
+              : // The public share page presents dark by default; the console
+                // keeps following the OS until the operator chooses.
+                isShare
+                ? "dark"
+                : "system";
+          root.dataset.theme = theme;
+        } catch {
+          root.dataset.theme = isShare ? "dark" : "system";
+        }
+        try {
+          if (window.localStorage.getItem("console-ambient-glow") === "off") {
+            root.dataset.ambientGlow = "off";
+          }
+        } catch {
+          // Ambient glow stays on by default when storage is unavailable.
+        }
+      })();
+    </script>
+    <title>Varinx</title>
+  </head>
+  <body>
+    <!--
+      THESIS: Varinx owns the routing tag. Every request carries a printed route,
+      and a failed leg is re-tagged in plain sight. Refuses the dark dev-tool hero
+      with a code block and three feature cards.
+      OWN-WORLD: thermal tag paper #f5f6f3 on belt grey #e3e5e0, one ink #15171a,
+      rush orange #ff5b1f only on a re-routed request. Archivo condensed route
+      codes, Fragment Mono print, perforations, punched holes, printed stamps.
+      STORY: an operator sees one endpoint serve their client, trusts the honest
+      health stamps, then opens the console or self-hosts.
+      FIRST VIEWPORT: left a condensed headline, lede, Open console; right a full
+      routing tag CLC to VRX to ANT with legs, barcode, stub, and a RUSH sticker;
+      client stubs below reprint it.
+      FORM: Transfer Tag, position 6 of 7, seed 8ea59cc8.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the
+      finish review, the verdict, DESIGN.md, and every shipping raster carrying
+      its provenance
+    -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

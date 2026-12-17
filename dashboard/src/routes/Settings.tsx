@@ -1,0 +1,309 @@
+import { Eye, MessageSquareText, Shield } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Select } from "../components/ui/select";
+import { Input } from "../components/ui/input";
+import { Button } from "../components/ui/button";
+import { Switch } from "../components/ui/switch";
+import { Card, CardBody, CardHeader } from "../components/ui/card";
+import { ErrorState, LoadingState } from "../components/ui/state";
+import { Inline } from "../components/ui/inline";
+import { Stack } from "../components/ui/stack";
+import { BackupPanel } from "../components/BackupPanel";
+import { toast } from "../shared/toast";
+import { useChangePassword } from "../hooks/auth";
+import { useRuntimeSettings, useUpdateRuntimeSettings } from "../hooks/settings";
+import { useDebouncedSave } from "../hooks/use-debounced-save";
+import { getErrorMessage } from "../shared/helpers";
+
+function SystemPromptPanel(): ReactNode {
+  const query = useRuntimeSettings();
+  const mutation = useUpdateRuntimeSettings();
+  const settings = query.data;
+  // Local draft is null until the first edit, so the field shows the server
+  // value (and picks up external changes on reload) but typing stays smooth and
+  // survives the refetch each save triggers.
+  const [draft, setDraft] = useState<string | null>(null);
+  const saveText = useDebouncedSave<string>((value) =>
+    mutation.mutate(
+      { defaultSystemPrompt: value },
+      { onError: (error) => toast.error(getErrorMessage(error, "Could not save system prompt.")) },
+    ),
+  );
+  if (query.isPending) return <LoadingState label="Loading system prompt settings…" />;
+  if (query.isError || !settings) {
+    return (
+      <ErrorState
+        message={getErrorMessage(query.error, "Failed to load runtime settings")}
+        onRetry={() => void query.refetch()}
+      />
+    );
+  }
+  const text = draft ?? settings.defaultSystemPrompt ?? "";
+  return (
+    <Card>
+      <CardHeader
+        title="Default system prompt"
+        subtitle="Prepend a system prompt to every request (per-key prompts override this)"
+        icon={<MessageSquareText size={16} />}
+      />
+      <CardBody>
+        <Stack gap="12px">
+          <Inline justify="space-between" align="center">
+            <div>
+              <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-primary)" }}>
+                Enable default system prompt
+              </div>
+              <p style={{ fontSize: "11px", color: "var(--text-tertiary)", marginTop: "2px" }}>
+                When on, the text below is prepended ahead of the caller&apos;s own system message on
+                every chat, messages, and responses request.
+              </p>
+            </div>
+            <Switch
+              aria-label="Enable default system prompt"
+              checked={settings.defaultSystemPromptEnabled}
+              onChange={(next) =>
+                mutation.mutate(
+                  { defaultSystemPromptEnabled: next },
+                  {
+                    onError: (error) =>
+                      toast.error(getErrorMessage(error, "Could not update system prompt toggle.")),
+                  },
+                )
+              }
+            />
+          </Inline>
+          <div className="form-group">
+            <textarea
+              className="form-textarea"
+              aria-label="Default system prompt"
+              value={text}
+              maxLength={32000}
+              rows={6}
+              placeholder="e.g. You are a helpful assistant. Always answer in Bahasa Indonesia."
+              onChange={(e) => {
+                setDraft(e.target.value);
+                saveText(e.target.value);
+              }}
+            />
+            <p style={{ fontSize: "11px", color: "var(--text-tertiary)", marginTop: "4px" }}>
+              Saved automatically. A per-key system prompt, when set, replaces this default for
+              requests on that key.
+            </p>
+          </div>
+        </Stack>
+      </CardBody>
+    </Card>
+  );
+}
+
+
+function PrivacyPanel(): ReactNode {
+  const query = useRuntimeSettings();
+  const mutation = useUpdateRuntimeSettings();
+  const settings = query.data;
+  if (query.isPending) return <LoadingState label="Loading privacy settings…" />;
+  if (query.isError || !settings) {
+    return (
+      <ErrorState
+        message={getErrorMessage(query.error, "Failed to load runtime settings")}
+        onRetry={() => void query.refetch()}
+      />
+    );
+  }
+
+
+  return (
+      <Card>
+        <CardHeader
+          title="Privacy"
+          subtitle="Control what request telemetry stores and shows"
+          icon={<Eye size={16} />}
+        />
+        <CardBody>
+          <Stack gap="14px">
+            <div>
+              <Select
+                label="Telemetry payloads"
+                id="privacy-payloads"
+                value={settings.telemetryPayloads}
+                onValueChange={(value) =>
+                  mutation.mutate(
+                    {
+                      telemetryPayloads:
+                        value === "full" || value === "metadata" ? value : "none",
+                    },
+                    {
+                      onError: (error) =>
+                        toast.error(getErrorMessage(error, "Could not update payload capture.")),
+                    },
+                  )
+                }
+                options={[
+                  {
+                    value: "metadata",
+                    label: "Metadata — Proxy→Provider method + headers (default), pruned after 15 minutes",
+                  },
+                  {
+                    value: "full",
+                    label: "Full — redacted bodies up to 32 MiB, pruned after 15 minutes",
+                  },
+                  { value: "none", label: "Off — no payload capture" },
+                ]}
+              />
+              {settings.telemetryPayloads === "full" ? (
+                <div
+                  role="note"
+                  style={{
+                    marginTop: "8px",
+                    padding: "8px 10px",
+                    border: "1px solid color-mix(in srgb, var(--amber) 35%, var(--inner-border))",
+                    borderRadius: "8px",
+                    background: "color-mix(in srgb, var(--amber) 8%, var(--surface-2))",
+                    color: "var(--text-secondary)",
+                    fontSize: "11px",
+                  }}
+                >
+                  <strong style={{ color: "var(--amber)" }}>Full capture may reduce performance.</strong>{" "}
+                  Use it only while debugging, then switch back to Metadata.
+                </div>
+              ) : null}
+              <p style={{ fontSize: "11px", color: "var(--text-tertiary)", marginTop: "4px" }}>
+                Request-event metadata is always retained. Default drawer capture is metadata-only
+                (Proxy→Provider method + allowlisted headers). Bodies stay opt-in, redacted, and
+                deleted automatically after 15 minutes.
+              </p>
+            </div>
+            <div>
+              <Select
+                label="Client IP display"
+                id="privacy-ip"
+                value={settings.privacyMode}
+                onValueChange={(value) =>
+                  mutation.mutate(
+                    { privacyMode: value === "full" ? "full" : "masked" },
+                    {
+                      onError: (error) =>
+                        toast.error(getErrorMessage(error, "Could not update IP display.")),
+                    },
+                  )
+                }
+                options={[
+                  { value: "masked", label: "Masked — recommended" },
+                  { value: "full", label: "Show full IP" },
+                ]}
+              />
+              <p style={{ fontSize: "11px", color: "var(--text-tertiary)", marginTop: "4px" }}>
+                Raw addresses stay in storage; only the presentation changes.
+              </p>
+            </div>
+          </Stack>
+        </CardBody>
+      </Card>
+  );
+}
+
+function PasswordChangeForm(): ReactNode {
+  const changePassword = useChangePassword();
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
+
+  const submit = () => {
+    setSuccess(false);
+    if (newPassword.length < 8) {
+      setFormError("New password must be at least 8 characters.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setFormError("New password and confirmation do not match.");
+      return;
+    }
+    setFormError(null);
+    changePassword.mutate(
+      { currentPassword, newPassword },
+      {
+        onSuccess: () => {
+          setSuccess(true);
+          setCurrentPassword("");
+          setNewPassword("");
+          setConfirmPassword("");
+        },
+        onError: (error) => setFormError(getErrorMessage(error, "Password change failed.")),
+      },
+    );
+  };
+
+  return (
+    <Stack gap="10px">
+      <Input
+        id="current-password"
+        label="Current password"
+        type="password"
+        value={currentPassword}
+        onChange={(e) => setCurrentPassword(e.target.value)}
+        autoComplete="current-password"
+      />
+      <Input
+        id="new-password"
+        label="New password (min 8 characters)"
+        type="password"
+        value={newPassword}
+        onChange={(e) => setNewPassword(e.target.value)}
+        autoComplete="new-password"
+      />
+      <Input
+        id="confirm-password"
+        label="Confirm new password"
+        type="password"
+        value={confirmPassword}
+        onChange={(e) => setConfirmPassword(e.target.value)}
+        autoComplete="new-password"
+      />
+      {formError ? <p style={{ fontSize: "12px", color: "var(--red)" }}>{formError}</p> : null}
+      {success ? (
+        <p style={{ fontSize: "12px", color: "var(--green)" }}>Password updated successfully.</p>
+      ) : null}
+      <Inline justify="flex-end" style={{ marginTop: "4px" }}>
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={submit}
+          disabled={
+            changePassword.isPending || !currentPassword || !newPassword || !confirmPassword
+          }
+        >
+          {changePassword.isPending ? "Updating…" : "Update Password"}
+        </Button>
+      </Inline>
+    </Stack>
+  );
+}
+
+export default function Settings(): ReactNode {
+  return (
+    <div className="settings-column">
+      {/* Security Controls / Password Change */}
+      <Card>
+        <CardHeader
+          title="Security Controls"
+          subtitle="Manage console account credentials"
+          icon={<Shield size={16} />}
+        />
+        <CardBody>
+          <PasswordChangeForm />
+        </CardBody>
+      </Card>
+
+      {/* Privacy */}
+      <PrivacyPanel />
+
+      {/* Default system prompt */}
+      <SystemPromptPanel />
+
+      {/* Backup & Restore */}
+      <BackupPanel />
+    </div>
+  );
+}
