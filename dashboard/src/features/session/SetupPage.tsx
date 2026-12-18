@@ -252,10 +252,10 @@ export default function Setup(): ReactNode {
 
   return (
     <AuthLayout
-      title="Cartethyia Console Setup"
+      title="Varinx Console Setup"
       description={
         mode === "create"
-          ? "Configure the administrator account for Cartethyia AI Gateway"
+          ? "Configure the administrator account for Varinx AI Gateway"
           : "Restore a previous installation's settings and create the administrator account"
       }
     >

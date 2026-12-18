@@ -161,7 +161,7 @@ export function GithubBadge({ className = "" }: { className?: string }): ReactEl
         href={GITHUB_REPO_URL}
         target="_blank"
         rel="noreferrer"
-        aria-label="Cartethyia on GitHub"
+        aria-label="Varinx on GitHub"
       >
         <GithubMark size={15} />
         <img
@@ -187,7 +187,7 @@ export function GithubBadge({ className = "" }: { className?: string }): ReactEl
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label="More ways to get Cartethyia"
+        aria-label="More ways to get Varinx"
         onClick={() => setOpen((value) => !value)}
       >
         <svg width={12} height={12} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">

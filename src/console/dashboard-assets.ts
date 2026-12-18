@@ -59,9 +59,9 @@ interface SocialMeta {
 
 /** Social card for the public enrollment page (`/share/*`). */
 export const SHARE_SOCIAL_META: SocialMeta = {
-  title: "Cartethyia — Bansos Token",
+  title: "Varinx — Bansos Token",
   description:
-    "Come and save your tokens 💖 Shared Cartethyia API key — Bansos Token with live quota, usage and model allowlist.",
+    "Come and save your tokens 💖 Shared Varinx API key — Bansos Token with live quota, usage and model allowlist.",
   image: "/assets/brand/og_bansos.webp",
   imageType: "image/webp",
   // Read from the file's own header, not carried over from a previous image:
@@ -69,7 +69,7 @@ export const SHARE_SOCIAL_META: SocialMeta = {
   // the bytes arrive, so a copied size makes every preview crop.
   imageWidth: 1200,
   imageHeight: 393,
-  imageAlt: "Cartethyia Bansos Token — Come and save your tokens",
+  imageAlt: "Varinx Bansos Token — Come and save your tokens",
 };
 
 /** Sentinel-delimited block in the shared index document that carries the card. */

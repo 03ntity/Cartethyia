@@ -36,7 +36,7 @@ const CUSTOM_SIZE = "__custom_size__";
 const PROVIDER_DEFAULT = "__provider_default__";
 
 const PERSONAS = [
-  { value: "cartethyia", label: "Cartethyia" },
+  { value: "cartethyia", label: "Varinx" },
   { value: "unset", label: "None" },
 ] as const;
 

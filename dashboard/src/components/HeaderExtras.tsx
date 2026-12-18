@@ -110,7 +110,7 @@ function DonationModal({
       open={open}
       onClose={onClose}
       title="Buy me a coffee"
-      description="Support Cartethyia development via QRIS or Saweria."
+      description="Support Varinx development via QRIS or Saweria."
       size="lg"
       footer={
         <DialogActions>
@@ -150,7 +150,7 @@ function DonationModal({
 
         <div className="min-w-0">
           <p className="text-body leading-relaxed text-text-secondary">
-            Cartethyia is built in the spare hours between everything else — late
+            Varinx is built in the spare hours between everything else — late
             nights, weekends, and a suspicious number of energy drinks. If it saved
             you an afternoon of fighting with rate limits, or made your proxy pool
             behave, a coffee genuinely helps keep the lights on and the commits

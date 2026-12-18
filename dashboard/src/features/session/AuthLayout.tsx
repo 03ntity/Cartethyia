@@ -48,7 +48,7 @@ export default function AuthLayout({
           <div className="auth-form-body">{children}</div>
 
           <nav className="auth-hero-links" aria-label="Public source and distribution links">
-            <span className="auth-brand-links-label">Get Cartethyia</span>
+            <span className="auth-brand-links-label">Get Varinx</span>
             <div className="auth-brand-links-grid">
               {AUTH_SOURCE_LINKS.map((link) => (
                 <a
