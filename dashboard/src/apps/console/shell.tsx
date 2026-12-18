@@ -33,7 +33,6 @@ import { useSystemHealth, useLatestRelease, useNotifications, type NotificationI
 import { useProviders } from "../../hooks/providers";
 import { DASHBOARD_RELEASE_LABEL, DASHBOARD_VERSION } from "../../lib/version";
 import { formatUptime } from "../../lib/format/numbers";
-import { GITHUB_RELEASES_URL } from "../../lib/links";
 import { isNewerRelease } from "../../data/contracts";
 import type { SessionUser } from "../../data/contracts";
 import { navigationGroups, resolveRouteMeta, type NavGroupDef, type NavItemDef } from "./route-manifest";
@@ -759,7 +758,7 @@ export function DashboardShell({
                 <span>Varinx</span>
               </div>
               <div className="brand-version-badge">
-                <a href={GITHUB_RELEASES_URL} target="_blank" rel="noreferrer" className="brand-version-link">{DASHBOARD_RELEASE_LABEL}</a>
+                <span className="brand-version-link">{DASHBOARD_RELEASE_LABEL}</span>
                 {updateAvailable ? (
                   // A button, not a link to GitHub: the badge says an update
                   // exists and the dialog tells the operator how to install it.
