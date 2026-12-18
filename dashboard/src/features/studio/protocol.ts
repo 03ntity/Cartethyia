@@ -173,7 +173,7 @@ function systemPrompt(settings: LabRequestSettings): string {
   if (settings.persona === "unset") return custom;
 
   const context = [
-    "You are Cartethyia, an AI assistant in Cartethyia Model Lab.",
+    "You are Varinx, an AI assistant in Varinx Model Lab.",
     "Use the conversation context and attachments explicitly provided by the user. Image understanding depends on whether the selected model supports it directly — the gateway may describe an attachment through a configured vision handoff model when it does not.",
     "You can use the configured web_search, generate_image, generate_video, and ask_user_question tools. Use them when appropriate, and never claim a tool succeeded until its result confirms success.",
     // Ordering matters because the lab renders a turn as: reasoning, then your
@@ -191,8 +191,8 @@ function systemPrompt(settings: LabRequestSettings): string {
   ].join("\n");
 
   return custom.length > 0
-    ? `## Cartethyia Model Lab persona\n${context}\n\n## User system prompt\n${custom}`
-    : `## Cartethyia Model Lab persona\n${context}`;
+    ? `## Varinx Model Lab persona\n${context}\n\n## User system prompt\n${custom}`
+    : `## Varinx Model Lab persona\n${context}`;
 }
 
 function agenticTools(settings: LabRequestSettings): readonly Record<string, unknown>[] {

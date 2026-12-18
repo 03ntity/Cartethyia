@@ -242,7 +242,7 @@ export function SharePage(): ReactElement {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    document.title = "Cartethyia — Shared access";
+    document.title = "Varinx — Shared access";
     // The public share surface owns no theme of its own: it applies the console
     // `console-theme` preference through the same helper the console uses, so
     // both apps on this origin always resolve to the same tokens. The bootstrap
@@ -313,7 +313,7 @@ export function SharePage(): ReactElement {
         setStorageWarning("Your key was issued, but this browser could not save it. Copy it now: refreshing will not restore it.");
       }
     } catch {
-      setIssueError("Unable to reach the Cartethyia gateway. Please try again.");
+      setIssueError("Unable to reach the Varinx gateway. Please try again.");
     } finally { setIssueBusy(false); }
   };
   const visibleSecret = restoredSecret ?? secret;
@@ -419,13 +419,13 @@ export function SharePage(): ReactElement {
             <span className="grid size-17 place-items-center overflow-hidden rounded-control border border-inner-border bg-accent-soft text-accent" aria-hidden="true">
               <img
                 className="block size-full object-cover"
-                src={`${import.meta.env.BASE_URL}assets/brand/favicon.webp`}
+                src={`${import.meta.env.BASE_URL}assets/brand/varinx-mark.svg`}
                 alt=""
                 width={34}
                 height={34}
               />
             </span>
-            <b>Cartethyia</b>
+            <b>Varinx</b>
           </a>
           <div className="inline-flex items-center gap-4 max-narrow:gap-3">
             <GithubBadge className="max-narrow:[&_.github-badge-metric]:hidden max-narrow:[&_.github-badge]:px-2.5" />
@@ -530,7 +530,7 @@ export function SharePage(): ReactElement {
                           onClick={() =>
                             downloadTextFile(
                               "cartethyia-api-key.txt",
-                              `Cartethyia API key\n\n${handoffKey}\n\nKeep this secret.\n`,
+                              `Varinx API key\n\n${handoffKey}\n\nKeep this secret.\n`,
                               "text/plain;charset=utf-8",
                             )
                           }
@@ -567,7 +567,7 @@ export function SharePage(): ReactElement {
                         onClick={() =>
                           downloadTextFile(
                             "cartethyia-api-key.txt",
-                            `Cartethyia API key\n\n${visibleSecret.key}\n\nKeep this secret.\n`,
+                            `Varinx API key\n\n${visibleSecret.key}\n\nKeep this secret.\n`,
                             "text/plain;charset=utf-8",
                           )
                         }
