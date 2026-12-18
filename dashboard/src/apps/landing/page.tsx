@@ -1,7 +1,5 @@
 import { useState, type ReactElement } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { GITHUB_REPO_URL } from "../../lib/links";
-import { GithubMark } from "../../components/patterns/github-badge";
+import { ArrowRight } from "lucide-react";
 import { VarinxMark } from "../../components/patterns/varinx-mark";
 
 const ASSET_BASE = import.meta.env.BASE_URL;
@@ -266,10 +264,6 @@ export function LandingPage(): ReactElement {
             <a href="#routes">Routes</a>
             <a href="#health">Health</a>
             <a href="#self-host">Self-host</a>
-            <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
-              <GithubMark size={14} />
-              GitHub
-            </a>
           </nav>
           <a className="vx-button vx-button--ink" href={CONSOLE_PATH}>
             Open console
@@ -291,10 +285,6 @@ export function LandingPage(): ReactElement {
               <div className="vx-actions">
                 <a className="vx-button vx-button--ink" href={CONSOLE_PATH}>
                   Open console
-                </a>
-                <a className="vx-button vx-button--paper" href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
-                  <GithubMark size={15} />
-                  View source
                 </a>
               </div>
             </div>
@@ -403,10 +393,6 @@ export function LandingPage(): ReactElement {
                 Bun, TypeScript, Elysia, and PostgreSQL, with Redis when you run more than one gateway. Run it
                 locally, in Docker, or as a standalone binary.
               </p>
-              <a className="vx-text-link" href={`${GITHUB_REPO_URL}#getting-started`} target="_blank" rel="noreferrer">
-                Read the getting started guide
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
             </div>
             <ol className="vx-receipt" aria-label="Local setup">
               {SETUP_STEPS.map((step) => (
@@ -426,10 +412,6 @@ export function LandingPage(): ReactElement {
               <a className="vx-button vx-button--paper-on-ink" href={CONSOLE_PATH}>
                 Open console
               </a>
-              <a className="vx-button vx-button--line-on-ink" href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
-                <GithubMark size={15} />
-                View source
-              </a>
             </div>
           </div>
         </section>
@@ -442,9 +424,6 @@ export function LandingPage(): ReactElement {
             <span>Varinx</span>
           </span>
           <span>Free software under GPL-3.0.</span>
-          <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
-            Source
-          </a>
         </div>
       </footer>
     </div>

@@ -173,7 +173,7 @@ function DonationModal({
               Other ways to support
             </p>
             <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-              {SOURCE_LINKS.map((link) => (
+              {SOURCE_LINKS.filter((link) => link.id !== "github" && link.id !== "github-alt").map((link) => (
                 <li key={link.id}>
                   <a
                     href={link.href}
