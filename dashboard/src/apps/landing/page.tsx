@@ -1,441 +1,452 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactElement } from "react";
-import { Activity, ArrowRight, ArrowUpRight, Home, LogIn, MessageCircle, Network, ShieldCheck, Sparkles, Terminal } from "lucide-react";
-import { DISCORD_INVITE_URL, GITHUB_REPO_URL } from "../../lib/links";
-import { GithubBadge, GithubMark } from "../../components/patterns/github-badge";
-import { useReducedMotion } from "../../hooks/use-reduced-motion";
-
-type SignalIconName = "activity" | "network" | "shield" | "sparkles" | "terminal";
-type StoryTheme = "night" | "core" | "blossom" | "voices" | "red" | "denial" | "shore";
-type StoryStyle = CSSProperties & {
-  readonly "--story-accent": string;
-};
-
-interface Signal {
-  readonly label: string;
-  readonly value: string;
-  readonly icon: SignalIconName;
-}
-
-interface StoryChapter {
-  readonly id: string;
-  readonly number: string;
-  readonly label: string;
-  readonly location: string;
-  readonly title: string;
-  readonly description: string;
-  readonly image: string;
-  readonly imageAlt: string;
-  readonly theme: StoryTheme;
-  readonly signals: readonly Signal[];
-}
+import { useState, type ReactElement } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { GITHUB_REPO_URL } from "../../lib/links";
+import { GithubMark } from "../../components/patterns/github-badge";
+import { VarinxMark } from "../../components/patterns/varinx-mark";
 
 const ASSET_BASE = import.meta.env.BASE_URL;
 const CONSOLE_PATH = "/console";
-const STORY_THEME_STYLES: Record<StoryTheme, StoryStyle> = {
-  night: { "--story-accent": "var(--color-story-night)" },
-  core: { "--story-accent": "var(--color-story-core)" },
-  blossom: { "--story-accent": "var(--color-story-blossom)" },
-  voices: { "--story-accent": "var(--color-story-voices)" },
-  red: { "--story-accent": "var(--color-story-red)" },
-  denial: { "--story-accent": "var(--color-story-denial)" },
-  shore: { "--story-accent": "var(--color-story-shore)" },
-};
+const providerLogo = (file: string): string => `${ASSET_BASE}assets/providers/${file}`;
 
-const storyImage = (name: string): string => `${ASSET_BASE}assets/story/${name}`;
-const titleCase = (value: string): string => value.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
-const nextChapterLabel = (index: number): string => {
-  const next = CHAPTERS[index + 1];
-  if (next === undefined) return `Back to ${CHAPTERS[0]?.label ?? "the beginning"}`;
-  return `Go to ${titleCase(next.location)}`;
-};
+/* ------------------------------------------------------------------------- */
+/* Route data. Every route, protocol, and health state below is real product  */
+/* behavior; the accounts and the order of events are an illustrative example */
+/* and the tag says so on its face ("Example route").                         */
+/* ------------------------------------------------------------------------- */
 
-const CHAPTERS: readonly StoryChapter[] = [
+type HealthState = "healthy" | "cooldown" | "cooling" | "exhausted" | "disabled";
+
+interface RouteLeg {
+  readonly target: string;
+  readonly state: HealthState;
+  readonly note: string;
+}
+
+interface ExampleRoute {
+  readonly id: string;
+  readonly client: string;
+  readonly clientCode: string;
+  readonly clientLogo: string;
+  readonly protocol: string;
+  readonly provider: string;
+  readonly providerCode: string;
+  readonly legs: readonly RouteLeg[];
+}
+
+const ROUTES: readonly ExampleRoute[] = [
   {
-    id: "blessed-maiden",
-    number: "01",
-    label: "The Blessed Maiden",
-    location: "THE FIRST CROSSING",
-    theme: "night",
-    title: "A single signal enters the unknown.",
-    description:
-      "Every client begins with one request and a question: where should it go? Varinx gives that signal a reliable gateway — self-hosted, authenticated, and ready for the crossing.",
-    image: storyImage("fleurdelys_plus.webp"),
-    imageAlt: "The Blessed Maiden beneath a luminous blue sky",
-    signals: [
-      { label: "The first crossing", value: "OPEN", icon: "network" },
-      { label: "The chosen vessel", value: "YOURS", icon: "shield" },
-      { label: "The gate", value: "ALIGNED", icon: "sparkles" },
+    id: "claude-code",
+    client: "Claude Code",
+    clientCode: "CLC",
+    clientLogo: providerLogo("claude-code.svg"),
+    protocol: "/v1/messages",
+    provider: "Anthropic",
+    providerCode: "ANT",
+    legs: [
+      { target: "anthropic / acct-1", state: "cooldown", note: "Skipped, account resting" },
+      { target: "anthropic / acct-2", state: "healthy", note: "Streamed back as /v1/messages" },
     ],
   },
   {
-    id: "resonant-core",
-    number: "02",
-    label: "The Resonant Core",
-    location: "THE ROUTING SANCTUM",
-    theme: "core",
-    title: "The route becomes the power.",
-    description:
-      "One surface can speak to many providers. Varinx translates protocols, balances targets, and keeps each request moving through the right vessel — even when the first path goes quiet.",
-    image: storyImage("cartethyia-god.webp"),
-    imageAlt: "Varinx surrounded by a celestial blue routing field",
-    signals: [
-      { label: "The many voices", value: "30+", icon: "network" },
-      { label: "The bridge", value: "ALIGNED", icon: "terminal" },
-      { label: "The fallback", value: "AWARE", icon: "activity" },
+    id: "codex",
+    client: "Codex",
+    clientCode: "CDX",
+    clientLogo: providerLogo("codex.webp"),
+    protocol: "/v1/responses",
+    provider: "OpenAI",
+    providerCode: "OAI",
+    legs: [
+      { target: "openai / acct-1", state: "exhausted", note: "Skipped, quota spent" },
+      { target: "openai / acct-3", state: "healthy", note: "Streamed back as /v1/responses" },
     ],
   },
   {
-    id: "pink-blossom",
-    number: "03",
-    label: "The Pink Blossom Calm",
-    location: "THE QUIET CONTROL",
-    theme: "blossom",
-    title: "Behind every powerful system, there is a quiet place to govern.",
-    description:
-      "Observe the flow, tune the balance, and let the models answer. Provider accounts, credentials, usage, and health stay in one calm console built for the person operating the route.",
-    image: storyImage("jinhsi-blossom.webp"),
-    imageAlt: "Jinhsi beneath soft pink blossoms",
-    signals: [
-      { label: "The quiet engine", value: "AWAKE", icon: "activity" },
-      { label: "The studio", value: "READY", icon: "sparkles" },
-      { label: "The balance", value: "HELD", icon: "shield" },
+    id: "opencode",
+    client: "OpenCode",
+    clientCode: "OPC",
+    clientLogo: providerLogo("opencode.webp"),
+    protocol: "/v1/chat/completions",
+    provider: "Anthropic",
+    providerCode: "ANT",
+    legs: [
+      {
+        target: "anthropic / acct-2",
+        state: "healthy",
+        note: "Translated to Messages, returned as chat completions",
+      },
     ],
   },
   {
-    id: "many-voices",
-    number: "04",
-    label: "The Many Voices",
-    location: "THE LIVING NETWORK",
-    theme: "voices",
-    title: "Every route carries a living world.",
-    description:
-      "Providers, clients, and models bring different voices to the crossing. Varinx gives them one dependable gateway without silencing what makes each path unique.",
-    image: storyImage("wuthering-waves-hiyuki-aemeath-hiyuki-rover.webp"),
-    imageAlt: "A bright celebration of characters and connected voices",
-    signals: [
-      { label: "The many voices", value: "CONNECTED", icon: "network" },
-      { label: "The shared world", value: "OPEN", icon: "sparkles" },
-      { label: "The crossing", value: "ALIGNED", icon: "terminal" },
-    ],
-  },
-  {
-    id: "red-thread",
-    number: "05",
-    label: "The Red Thread",
-    location: "THE FRACTURED PATH",
-    theme: "red",
-    title: "A beautiful signal can still be dangerous.",
-    description:
-      "Every powerful route attracts pressure. Varinx watches the boundary, rejects hostile paths, and keeps a single failure from tearing through the whole network.",
-    image: storyImage("phrolova-a.webp"),
-    imageAlt: "A figure surrounded by dark red threads and fractured signals",
-    signals: [
-      { label: "The threat", value: "SEEN", icon: "activity" },
-      { label: "The boundary", value: "HELD", icon: "shield" },
-      { label: "The fallback", value: "READY", icon: "network" },
-    ],
-  },
-  {
-    id: "request-denial",
-    number: "06",
-    label: "The Gate of Discernment",
-    location: "THE GATE OF DISCERNMENT",
-    theme: "denial",
-    title: "Not every signal should pass.",
-    description:
-      "Every game needs a gatekeeper. Varinx verifies intent, protects the route, and denies the requests that would fracture the system.",
-    image: storyImage("requestdeniawokkjpg.webp"),
-    imageAlt: "A radiant gatekeeper surrounded by cascading signals",
-    signals: [
-      { label: "The verdict", value: "CLEAR", icon: "shield" },
-      { label: "The boundary", value: "GUARDED", icon: "network" },
-      { label: "The route", value: "TRUSTED", icon: "sparkles" },
-    ],
-  },
-  {
-    id: "shorekeeper",
-    number: "07",
-    label: "The Open Shore",
-    location: "THE SHOREKEEPER",
-    theme: "shore",
-    title: "The gateway is yours to shape.",
-    description:
-      "Find your way back to the source, share your route, and join the people building a dependable gateway across a changing AI landscape.",
-    image: storyImage("Shorekeeper.webp"),
-    imageAlt: "Shorekeeper watching over a luminous open shore",
-    signals: [
-      { label: "The source", value: "OPEN", icon: "terminal" },
-      { label: "The shore", value: "AWAITS", icon: "network" },
-      { label: "The next step", value: "YOURS", icon: "sparkles" },
+    id: "cline",
+    client: "Cline",
+    clientCode: "CLN",
+    clientLogo: providerLogo("cline.webp"),
+    protocol: "/v1/chat/completions",
+    provider: "Gemini",
+    providerCode: "GEM",
+    legs: [
+      { target: "gemini / acct-1", state: "cooling", note: "Skipped, this model is resting" },
+      { target: "gemini / acct-2", state: "healthy", note: "Translated, returned as chat completions" },
     ],
   },
 ];
 
-const signalIcons: Record<SignalIconName, typeof Activity> = {
-  activity: Activity,
-  network: Network,
-  shield: ShieldCheck,
-  sparkles: Sparkles,
-  terminal: Terminal,
+const STATE_LABEL: Record<HealthState, string> = {
+  healthy: "Healthy",
+  cooldown: "Cooldown",
+  cooling: "Cooling",
+  exhausted: "Exhausted",
+  disabled: "Disabled",
 };
 
-function SignalStatusTile({ signal }: { readonly signal: Signal }): ReactElement {
-  const Icon = signalIcons[signal.icon];
+const HEALTH_STATES: readonly { readonly state: HealthState; readonly meaning: string }[] = [
+  { state: "healthy", meaning: "The account takes requests." },
+  { state: "cooldown", meaning: "The whole account rests until its timer runs out." },
+  { state: "cooling", meaning: "One model rests. The account keeps serving the others." },
+  { state: "exhausted", meaning: "Quota is spent until it resets." },
+  { state: "disabled", meaning: "Switched off. Never picked." },
+];
 
+const CLIENT_ROUTES: readonly { readonly path: string; readonly use: string }[] = [
+  { path: "/v1/chat/completions", use: "OpenAI-style chat requests" },
+  { path: "/v1/responses", use: "Responses API, including Codex-style tools and reasoning" },
+  { path: "/v1/responses/compact", use: "Responses compaction" },
+  { path: "/v1/messages", use: "Anthropic Messages, including Claude Code" },
+  { path: "/v1/completions", use: "Legacy text completions" },
+  { path: "/v1/models", use: "List the models you can route to" },
+  { path: "/v1/search", use: "Web search" },
+  { path: "/v1/systemone", use: "System One decision requests" },
+];
+
+const HOPS: readonly { readonly name: string; readonly detail: string }[] = [
+  { name: "Client request", detail: "Exactly what your tool sent." },
+  { name: "Provider request", detail: "What Varinx sent upstream, after translation." },
+  { name: "Provider response", detail: "What the provider answered." },
+  { name: "Client response", detail: "What your tool received back." },
+];
+
+const DESTINATIONS: readonly { readonly code: string; readonly name: string; readonly logo: string }[] = [
+  { code: "ANT", name: "Anthropic", logo: providerLogo("anthropics.webp") },
+  { code: "OAI", name: "OpenAI", logo: providerLogo("openai-light.svg") },
+  { code: "GEM", name: "Gemini", logo: providerLogo("gemini.webp") },
+  { code: "ORT", name: "OpenRouter", logo: providerLogo("openrouter.webp") },
+  { code: "XAI", name: "Grok", logo: providerLogo("grok-build.webp") },
+  { code: "ZAI", name: "Z.ai", logo: providerLogo("zai.svg") },
+  { code: "KMI", name: "Kimi", logo: providerLogo("kimi-code.webp") },
+  { code: "GHC", name: "GitHub Copilot", logo: providerLogo("copilot.webp") },
+  { code: "CRB", name: "Cerebras", logo: providerLogo("cerebras.webp") },
+  { code: "HFC", name: "Hugging Face", logo: providerLogo("huggingface.webp") },
+  { code: "PPX", name: "Perplexity", logo: providerLogo("perplexity.webp") },
+  { code: "OLC", name: "Ollama Cloud", logo: providerLogo("ollama-cloud.webp") },
+  { code: "KRO", name: "Kiro", logo: providerLogo("kiro.webp") },
+  { code: "QDR", name: "Qoder", logo: providerLogo("qoder.webp") },
+  { code: "MMO", name: "Xiaomi MiMo", logo: providerLogo("mimo.webp") },
+  { code: "KLO", name: "Kilo", logo: providerLogo("kilocode.webp") },
+];
+
+const SETUP_STEPS: readonly { readonly command: string; readonly note: string }[] = [
+  { command: "bun install", note: "Install dependencies" },
+  { command: "cp .env.example .env", note: "Set DATABASE_URL and the encryption key" },
+  { command: "bun run setup:interactive", note: "Checks Bun, PostgreSQL, and Redis when needed" },
+  { command: "bun run dev", note: "Then open localhost:12800/console" },
+];
+
+/* ------------------------------------------------------------------------- */
+/* Printed parts                                                              */
+/* ------------------------------------------------------------------------- */
+
+/** Deterministic barcode bars derived from the route, so each tag prints its own. */
+function Barcode({ seed, className = "" }: { readonly seed: string; readonly className?: string }): ReactElement {
+  const bars: { x: number; w: number }[] = [];
+  let x = 0;
+  const count = Math.max(24, seed.length * 2);
+  for (let index = 0; index < count; index += 1) {
+    const code = seed.charCodeAt(index % seed.length) + index * 7;
+    const width = (code % 3) + 1;
+    bars.push({ x, w: width });
+    x += width + ((code >> 2) % 2) + 1;
+  }
   return (
-    <div className="landing-signal-tile">
-      <span className="landing-signal-icon">
-        <Icon size={12} aria-hidden={true} />
-      </span>
-      <div className="landing-signal-copy">
-        <div className="landing-signal-label">{signal.label}</div>
-        <div className="landing-signal-value">{signal.value}</div>
-      </div>
+    <svg className={`vx-barcode ${className}`.trim()} viewBox={`0 0 ${x} 10`} preserveAspectRatio="none" aria-hidden="true">
+      {bars.map((bar) => (
+        <rect key={bar.x} x={bar.x} y={0} width={bar.w} height={10} />
+      ))}
+    </svg>
+  );
+}
+
+function StateStamp({ state }: { readonly state: HealthState }): ReactElement {
+  return <span className={`vx-stamp vx-stamp--${state}`}>{STATE_LABEL[state]}</span>;
+}
+
+function RouteTag({ route, printKey }: { readonly route: ExampleRoute; readonly printKey: number }): ReactElement {
+  const rerouted = route.legs.length > 1;
+  return (
+    <div className="vx-tag-wrap" key={`${route.id}-${printKey}`}>
+      <article className="vx-tag" aria-label={`Example route for ${route.client}`}>
+        <span className="vx-tag-hole" aria-hidden="true" />
+        <div className="vx-tag-body">
+          <header className="vx-tag-head">
+            <span>Varinx transfer</span>
+            <span>Example route</span>
+          </header>
+          <div className="vx-tag-route">
+            <div className="vx-tag-leg">
+              <span className="vx-tag-label">From</span>
+              <strong className="vx-code">{route.clientCode}</strong>
+              <span className="vx-tag-sub">{route.client}</span>
+            </div>
+            <ArrowRight className="vx-tag-arrow" aria-hidden="true" />
+            <div className="vx-tag-leg">
+              <span className="vx-tag-label">Via</span>
+              <strong className="vx-code">VRX</strong>
+              <span className="vx-tag-sub">Varinx</span>
+            </div>
+            <ArrowRight className="vx-tag-arrow" aria-hidden="true" />
+            <div className="vx-tag-leg">
+              <span className="vx-tag-label">To</span>
+              <strong className="vx-code">{route.providerCode}</strong>
+              <span className="vx-tag-sub">{route.provider}</span>
+            </div>
+          </div>
+          <p className="vx-tag-protocol">
+            <span>POST</span> {route.protocol}
+          </p>
+          <ol className="vx-tag-legs">
+            {route.legs.map((leg, index) => (
+              <li key={leg.target} style={{ animationDelay: `${420 + index * 260}ms` }}>
+                <span className="vx-leg-no">{String(index + 1).padStart(2, "0")}</span>
+                <span className="vx-leg-target">{leg.target}</span>
+                <StateStamp state={leg.state} />
+                <span className="vx-leg-note">{leg.note}</span>
+              </li>
+            ))}
+          </ol>
+          <Barcode seed={`${route.clientCode}${route.protocol}${route.providerCode}`} />
+        </div>
+        <div className="vx-tag-stub" aria-hidden="true">
+          <span className="vx-tag-label">Claim</span>
+          <strong className="vx-code vx-code--stub">{route.providerCode}</strong>
+          <Barcode seed={route.id} className="vx-barcode--stub" />
+        </div>
+      </article>
+      {rerouted ? (
+        <div className="vx-sticker" role="note" style={{ animationDelay: `${420 + 260 + 180}ms` }}>
+          <strong>Rush</strong>
+          <span>Re-routed</span>
+        </div>
+      ) : null}
     </div>
   );
 }
 
+/* ------------------------------------------------------------------------- */
+/* Page                                                                       */
+/* ------------------------------------------------------------------------- */
+
 export function LandingPage(): ReactElement {
-  const reducedMotion = useReducedMotion();
-  const scrollBehavior = reducedMotion ? "auto" : "smooth";
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [revealed, setRevealed] = useState<ReadonlySet<number>>(() => new Set([0]));
-  const [showAll, setShowAll] = useState(false);
-  // Drives the header's shape: full-bleed and square-edged at the top of the
-  // page, a floating pill once the story has started scrolling under it. The
-  // threshold is one header height, so it flips as soon as content is
-  // genuinely passing beneath rather than on the first wheel tick.
-  const [scrolled, setScrolled] = useState(false);
+  const [routeIndex, setRouteIndex] = useState(0);
+  const [printKey, setPrintKey] = useState(0);
+  const route = ROUTES[routeIndex] ?? ROUTES[0];
 
-  useEffect(() => {
-    const onScroll = (): void => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  const sectionRefs = useRef<Array<HTMLElement | null>>([]);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) {
-          const idx = Number((visible.target as HTMLElement).dataset.chapterIndex);
-          setActiveIndex(idx);
-          setRevealed((current) => (current.has(idx) ? current : new Set([...current, idx])));
-        }
-      },
-      { threshold: [0.35, 0.6, 0.85] },
-    );
-    sectionRefs.current.forEach((section) => {
-      if (section) observer.observe(section);
-    });
-    const onKey = (event: KeyboardEvent): void => {
-      const target = event.target as HTMLElement | null;
-      if (target?.matches('input, textarea, select, [contenteditable="true"]')) return;
-      if (event.key === "ArrowDown" || event.key === "ArrowRight" || event.key === "PageDown") {
-        event.preventDefault();
-        const next = Math.min(CHAPTERS.length - 1, activeIndex + 1);
-        sectionRefs.current[next]?.scrollIntoView({ behavior: scrollBehavior, block: "start" });
-      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft" || event.key === "PageUp") {
-        event.preventDefault();
-        const previous = Math.max(0, activeIndex - 1);
-        sectionRefs.current[previous]?.scrollIntoView({ behavior: scrollBehavior, block: "start" });
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [activeIndex, scrollBehavior]);
-
-  const scrollToChapter = (index: number): void => {
-    sectionRefs.current[index]?.scrollIntoView({ behavior: scrollBehavior, block: "start" });
-  };
-
-  const activeTheme = CHAPTERS[activeIndex]?.theme ?? "night";
-  // Chapter copy fades up as it enters the viewport. Reduced-motion readers get
-  // the settled state immediately, and a chapter that has not been revealed yet
-  // stays transparent so the transition never flashes unanimated content.
-  const revealClass = (index: number, delayClass = ""): string => {
-    if (!revealed.has(index)) return "opacity-0";
-    return reducedMotion ? "" : `animate-story-reveal-up ${delayClass}`.trim();
+  const selectRoute = (index: number): void => {
+    setRouteIndex(index);
+    setPrintKey((key) => key + 1);
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-story-deep font-sans text-story-ink" id="top" style={STORY_THEME_STYLES[activeTheme]}>
-      <header
-        className="landing-header"
-        data-scrolled={scrolled}
-      >
-        <div className="landing-header-inner" data-scrolled={scrolled}>
-          <a
-            className="landing-header-brand"
-            href="#top"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToChapter(0);
-            }}
-          >
-            <span className="flex size-9 items-center justify-center rounded-xl border border-story-white/25 bg-story-white p-0.5">
-              <img className="size-full rounded-lg object-cover" src={`${ASSET_BASE}assets/brand/varinx-mark.svg`} alt="" />
-            </span>
-            <span>
-              <strong className="block font-heading text-lead leading-none">Varinx</strong>
-              <small className="mt-1 block font-mono text-micro font-medium leading-none tracking-code text-story-white/50">AI PROXY ROUTER</small>
-            </span>
+    <div className="vx-landing">
+      <header className="vx-header">
+        <div className="vx-shell vx-header-inner">
+          <a className="vx-wordmark" href="#top" aria-label="Varinx home">
+            <VarinxMark size={30} />
+            <span>Varinx</span>
           </a>
-          <nav className="landing-header-desktop-nav" aria-label="Primary navigation">
-            <button type="button" onClick={() => scrollToChapter(0)}>
-              <Home size={14} aria-hidden={true} />
-              Home
-            </button>
-            <a href={CONSOLE_PATH}>
-              <Terminal size={14} aria-hidden={true} />
-              Console
-            </a>
+          <nav className="vx-nav" aria-label="Primary">
+            <a href="#routes">Routes</a>
+            <a href="#health">Health</a>
+            <a href="#self-host">Self-host</a>
             <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
               <GithubMark size={14} />
               GitHub
             </a>
-            <a href={DISCORD_INVITE_URL} target="_blank" rel="noreferrer">
-              <MessageCircle size={14} aria-hidden={true} />
-              Community
-            </a>
           </nav>
-          <div className="landing-header-actions">
-            <GithubBadge className="landing-header-github" />
-            <button
-              type="button"
-              aria-label={showAll ? "Show story" : "Show all"}
-              aria-pressed={showAll}
-              onClick={() => setShowAll((v) => !v)}
-              className={`landing-header-control landing-header-show-all${showAll ? " is-active" : ""}`}
-            >
-              <span className="size-3.5 shrink-0 rounded-full bg-current" aria-hidden={true} />
-              {showAll ? "Story" : "All view"}
-            </button>
-            <a className="landing-header-control landing-header-console" href={CONSOLE_PATH}>
-              Enter console
-              <LogIn size={14} aria-hidden={true} />
-            </a>
-          </div>
+          <a className="vx-button vx-button--ink" href={CONSOLE_PATH}>
+            Open console
+          </a>
         </div>
       </header>
 
-      {showAll ? (
-        <main className="px-12 pb-17.5 pt-44 max-compact:px-8">
-          <div className="mx-auto w-full max-w-640">
-          <div className="mb-10.5 flex flex-wrap items-end justify-between gap-5.25">
-            <div>
-              <p className="text-badge font-bold uppercase tracking-code text-story-white/50">All chapters · 7 stories</p>
-              <h2 className="mt-3.5 font-serif text-hero font-normal leading-none tracking-tight text-story-white">Everything at a glance</h2>
-              <p className="mt-3.5 max-w-60ch text-body leading-5 text-story-white/65">Hover a card to lift it — click to jump to its story. All 7 visuals, captions and signals visible without scrolling forever.</p>
-            </div>
-            <div className="flex items-center gap-3.5 text-badge text-story-white/50">
-              <span className="h-3 w-3 rounded-full bg-story-success shadow-glow-success" aria-hidden={true} /> Stylish overview
-            </div>
-          </div>
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {CHAPTERS.map((entry, idx) => (
-              <article
-                key={entry.id}
-                onClick={() => {
-                  setShowAll(false);
-                  requestAnimationFrame(() => scrollToChapter(idx));
-                }}
-                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-hero border bg-story-surface text-left transition hover:-translate-y-1 hover:shadow-window focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-story-white/30"
-                style={STORY_THEME_STYLES[entry.theme]}
-                tabIndex={0}
-                role="button"
-                aria-label={`Open ${entry.label}`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setShowAll(false);
-                    requestAnimationFrame(() => scrollToChapter(idx));
-                  }
-                }}
-              >
-                <div className="relative h-95 overflow-hidden">
-                  <img src={entry.image} alt={entry.imageAlt} className="h-full w-full object-cover transition duration-500 group-hover:scale-104" loading="lazy" decoding="async" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-story-deep/85 via-story-deep/10 to-transparent" />
-                  <div className="absolute left-3 top-3 flex items-center gap-3">
-                    <span className="rounded-chip bg-story-white px-3 py-1 font-mono text-micro font-bold tracking-label text-story-deep">{entry.number}</span>
-                    <span className="rounded-chip border border-story-white/20 bg-story-black/25 px-3.5 py-1 text-micro font-bold uppercase tracking-label text-story-white backdrop-blur">{entry.theme}</span>
-                  </div>
-                  <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-micro font-bold uppercase tracking-label text-story-white/75">
-                    <span className="truncate">{entry.location}</span>
-                    <ArrowUpRight size={13} aria-hidden={true} className="opacity-60 group-hover:opacity-100" />
-                  </div>
-                </div>
-                <div className="flex flex-1 flex-col gap-3.5 p-7">
-                  <h3 className="font-serif text-title font-normal leading-tight tracking-tight text-story-white">{entry.title}</h3>
-                  <p className="line-clamp-2 text-caption leading-5 text-story-white/65">{entry.description}</p>
-                  <div className="mt-1.75 flex flex-wrap gap-3">
-                    {entry.signals.map((s) => {
-                      const Icon = signalIcons[s.icon];
-                      return (
-                        <span key={`${entry.id}-${s.label}`} className="inline-flex items-center gap-1.75 rounded-chip border border-story-white/10 bg-story-white/6 px-3.5 py-1.75 text-micro font-semibold uppercase tracking-label text-story-white/75">
-                          <Icon size={12} aria-hidden={true} className="text-story-accent" />
-                          {s.label}
-                          <strong className="font-bold text-story-white">{s.value}</strong>
-                        </span>
-                      );
-                    })}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-          </div>
-        </main>
-      ) : (
-        <main className="relative z-1">
-          {CHAPTERS.map((entry, idx) => (
-            <article
-              key={entry.id}
-              id={`chapter-${idx}`}
-              data-chapter-index={idx}
-              ref={(node) => {
-                sectionRefs.current[idx] = node;
-              }}
-              className="relative flex min-h-screen items-center overflow-hidden bg-story-deep bg-[linear-gradient(to_right,color-mix(in_srgb,var(--story-accent)_2.4%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--story-accent)_2.4%,transparent)_1px,transparent_1px)] bg-[length:44px_100%,100%_40px] py-16 max-medium:min-h-0 max-medium:py-36 max-compact:py-52 max-compact:pb-16"
-              style={STORY_THEME_STYLES[entry.theme]}
-              aria-labelledby={`chapter-title-${idx}`}
-            >
-              <div className="absolute inset-0 z-0 scale-108 bg-cover bg-center mix-blend-screen" style={{ backgroundImage: `url(${entry.image})`, filter: "blur(27px) saturate(1.14)", opacity: 0.24 }} aria-hidden={true} />
-              <div className="landing-story-shell relative z-1 mx-auto">
-                <figure className={`landing-story-visual relative row-start-1 min-w-0 w-full self-center overflow-hidden border border-story-white/20 bg-[#090d16] shadow-popout after:absolute after:inset-0 after:bg-gradient-to-b after:from-story-deep/4 after:via-story-deep/30 after:to-story-deep/60 after:content-[''] ${idx % 2 === 0 ? "col-start-1" : "col-start-2"}`}>
-                  <img className="block size-full object-cover object-center" src={entry.image} alt={entry.imageAlt} loading={idx === 0 ? "eager" : "lazy"} fetchPriority={idx === 0 ? "high" : "low"} decoding="async" />
-                  <figcaption className="absolute inset-x-4 bottom-4 z-1 flex justify-between font-mono text-micro font-medium leading-none tracking-label text-story-white/70 uppercase">
-                    {entry.location} <span className="text-story-accent">{entry.number}</span>
-                  </figcaption>
-                </figure>
-                <div className={`min-w-0 ${idx % 2 === 0 ? "col-start-2 row-start-1" : "col-start-1 row-start-1"}`}>
-                  <h1 className={`mt-6 max-w-12ch font-head text-story-hero font-normal leading-[0.98] tracking-[-0.045em] text-balance max-compact:max-w-13ch max-compact:text-story-hero-compact ${revealClass(idx, "delay-100")}`} id={`chapter-title-${idx}`}>{entry.title}</h1>
-                  <p className={`landing-story-description mt-10 max-h-none max-w-[545px] text-lead leading-14 text-story-white/70 max-compact:max-w-full max-compact:text-body max-compact:leading-6 ${revealClass(idx, "delay-150")}`}>{entry.description}</p>
-                  <div className={`landing-signal-grid ${revealClass(idx, "delay-200")}`}>
-                    {entry.signals.map((s) => (
-                      <SignalStatusTile key={`${entry.id}-${s.label}`} signal={s} />
-                    ))}
-                  </div>
-                  <div className={`mt-7 flex flex-wrap gap-3.5 max-compact:mt-5 ${revealClass(idx, "delay-300")}`}>
-                    <button className="inline-flex h-22 items-center gap-2 rounded-control border border-story-white/25 bg-story-white/8 px-4.5 text-body font-bold text-story-white transition-transform active:scale-97 hover:bg-story-white/18 max-compact:h-21 max-compact:px-3.5 max-compact:text-badge" type="button" onClick={() => scrollToChapter(idx === CHAPTERS.length - 1 ? 0 : idx + 1)}>
-                      {nextChapterLabel(idx)}
-                      <ArrowRight size={15} aria-hidden={true} />
-                    </button>
-                  </div>
-                </div>
+      <main id="top">
+        <section className="vx-hero" aria-labelledby="vx-hero-title">
+          <div className="vx-shell vx-hero-grid">
+            <div className="vx-hero-copy">
+              <h1 id="vx-hero-title">
+                <span>One endpoint.</span> <span>Any client.</span> <span>Any provider.</span>
+              </h1>
+              <p className="vx-lede">
+                A self-hosted gateway that sends every request to a healthy provider account, and re-routes
+                it when one cools down.
+              </p>
+              <div className="vx-actions">
+                <a className="vx-button vx-button--ink" href={CONSOLE_PATH}>
+                  Open console
+                </a>
+                <a className="vx-button vx-button--paper" href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
+                  <GithubMark size={15} />
+                  View source
+                </a>
               </div>
-            </article>
-          ))}
-        </main>
-      )}
+            </div>
+
+            <div className="vx-hero-tag">
+              {route ? <RouteTag route={route} printKey={printKey} /> : null}
+              <div className="vx-clients" role="radiogroup" aria-label="Print the route for a client">
+                {ROUTES.map((entry, index) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={index === routeIndex}
+                    className="vx-client"
+                    onClick={() => selectRoute(index)}
+                  >
+                    <img src={entry.clientLogo} alt="" width={18} height={18} />
+                    <span>{entry.client}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="routes" className="vx-section vx-routes" aria-labelledby="vx-routes-title">
+          <div className="vx-shell vx-routes-grid">
+            <div className="vx-section-copy">
+              <h2 id="vx-routes-title">Your client keeps its protocol.</h2>
+              <p>
+                The protocol belongs to the connection, not the route. Once a request is normalized, the same
+                routing, admission, retry, accounting, and telemetry rules apply on every surface.
+              </p>
+            </div>
+            <div className="vx-manifest" role="table" aria-label="Supported client routes">
+              <div className="vx-manifest-head" role="row">
+                <span role="columnheader">Route</span>
+                <span role="columnheader">What it carries</span>
+              </div>
+              {CLIENT_ROUTES.map((entry) => (
+                <div className="vx-manifest-row" role="row" key={entry.path}>
+                  <code role="cell">{entry.path}</code>
+                  <span role="cell">{entry.use}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="health" className="vx-section vx-health" aria-labelledby="vx-health-title">
+          <div className="vx-shell">
+            <h2 id="vx-health-title">Five states, never blurred into one.</h2>
+            <p className="vx-health-lede">
+              Every account carries its own stamp. A resting model never relabels a healthy account, and a
+              spent quota never hides behind a cooldown.
+            </p>
+            <ul className="vx-stamps">
+              {HEALTH_STATES.map((entry) => (
+                <li key={entry.state}>
+                  <StateStamp state={entry.state} />
+                  <p>{entry.meaning}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="vx-hops-block">
+              <h3>Every hop is on the record.</h3>
+              <ol className="vx-hops">
+                {HOPS.map((hop, index) => (
+                  <li key={hop.name}>
+                    <span className="vx-hop-no">{String(index + 1).padStart(2, "0")}</span>
+                    <strong>{hop.name}</strong>
+                    <span>{hop.detail}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section className="vx-section vx-destinations" aria-labelledby="vx-dest-title">
+          <div className="vx-shell">
+            <div className="vx-dest-head">
+              <h2 id="vx-dest-title">Destinations</h2>
+              <p>
+                Connect your provider accounts once. Each keeps its own auth, headers, quota, and streaming
+                behavior. Any OpenAI- or Anthropic-compatible endpoint can join them.
+              </p>
+            </div>
+            <ul className="vx-board">
+              {DESTINATIONS.map((destination) => (
+                <li key={destination.code}>
+                  <span className="vx-board-code">{destination.code}</span>
+                  <img src={destination.logo} alt="" width={22} height={22} loading="lazy" decoding="async" />
+                  <span className="vx-board-name">{destination.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="self-host" className="vx-section vx-selfhost" aria-labelledby="vx-selfhost-title">
+          <div className="vx-shell vx-selfhost-grid">
+            <div className="vx-section-copy">
+              <h2 id="vx-selfhost-title">Runs on your machine. Keys stay there.</h2>
+              <p>
+                Bun, TypeScript, Elysia, and PostgreSQL, with Redis when you run more than one gateway. Run it
+                locally, in Docker, or as a standalone binary.
+              </p>
+              <a className="vx-text-link" href={`${GITHUB_REPO_URL}#getting-started`} target="_blank" rel="noreferrer">
+                Read the getting started guide
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+            <ol className="vx-receipt" aria-label="Local setup">
+              {SETUP_STEPS.map((step) => (
+                <li key={step.command}>
+                  <code>{step.command}</code>
+                  <span>{step.note}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="vx-close" aria-labelledby="vx-close-title">
+          <div className="vx-shell vx-close-inner">
+            <h2 id="vx-close-title">Point every client at one endpoint.</h2>
+            <div className="vx-actions">
+              <a className="vx-button vx-button--paper-on-ink" href={CONSOLE_PATH}>
+                Open console
+              </a>
+              <a className="vx-button vx-button--line-on-ink" href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
+                <GithubMark size={15} />
+                View source
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="vx-footer">
+        <div className="vx-shell vx-footer-inner">
+          <span className="vx-wordmark vx-wordmark--small">
+            <VarinxMark size={20} />
+            <span>Varinx</span>
+          </span>
+          <span>Free software under GPL-3.0.</span>
+          <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
+            Source
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }
